@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Bu kos dengan rol rambut -->
-  <circle cx="32" cy="36" r="25" fill="#3a2430"/>
-  <g fill="#ff8fb8" stroke="#3a2430" stroke-width="3">
-    <circle cx="13" cy="19" r="9"/><circle cx="51" cy="19" r="9"/><circle cx="32" cy="11" r="10"/>
-  </g>
-  <path d="M12 36 C12 26 20 23 32 23 S52 26 52 36 C52 52 44 61 32 61 S12 52 12 36Z" fill="#e3a273"/>
-  <!-- Alis galak, mata, mulut -->
-  <path d="M17 31 L28 36 M47 31 L36 36" stroke="#3a2430" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="24" cy="42" r="4" fill="#3a2430"/><circle cx="40" cy="42" r="4" fill="#3a2430"/>
-  <path d="M24 54 Q32 47 40 54" fill="none" stroke="#a31545" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bu kos dengan rol rambut. Segaya dengan ikon Main Bentar: kotak penuh, bentuk tebal, jelas di tab browser (16 piksel) -->
+  <rect width="64" height="64" rx="14" fill="#1b5e5a"/>
+  <rect x="7" y="18" width="50" height="40" rx="19" fill="#f5c295"/>
+  <circle cx="13" cy="19" r="9" fill="#ff8fb8"/>
+  <circle cx="51" cy="19" r="9" fill="#ff8fb8"/>
+  <circle cx="32" cy="15" r="10.5" fill="#ff8fb8"/>
+  <!-- Alis galak -->
+  <path d="M15 31L27 36M49 31L37 36" stroke="#1b2130" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="21" cy="42" r="5" fill="#1b2130"/>
+  <circle cx="43" cy="42" r="5" fill="#1b2130"/>
+  <path d="M27 52Q32 48 37 52" fill="none" stroke="#a31545" stroke-width="5" stroke-linecap="round"/>
 </svg>

@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Lembar kalender dengan tepi sobekan -->
-  <path d="M5 4 H59 V58 L50 62 L41 57 L32 62 L23 57 L14 62 L5 58Z" fill="#fff" stroke="#1d2450" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M5 4 H59 V16 H5Z" fill="#cf2338" stroke="#1d2450" stroke-width="4" stroke-linejoin="round"/>
-  <!-- Huruf T di dalam tanda "posisi benar" -->
-  <circle cx="32" cy="37" r="17" fill="#2149c1"/>
-  <path d="M23 28 H41 V34 H35.5 V48 H28.5 V34 H23Z" fill="#fff"/>
+  <!-- Lembar kalender berhuruf T. Segaya dengan ikon Main Bentar: kotak penuh, bentuk tebal, jelas di tab browser (16 piksel) -->
+  <rect width="64" height="64" rx="14" fill="#2149c1"/>
+  <rect x="7" y="8" width="50" height="49" rx="8" fill="#fff"/>
+  <path d="M7 20V16Q7 8 15 8H49Q57 8 57 16V20Z" fill="#e4392f"/>
+  <path d="M17 31H47M32 31V49" stroke="#1b2130" stroke-width="10" stroke-linecap="round"/>
 </svg>

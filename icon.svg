@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <clipPath id="a"><rect x="3" y="3" width="58" height="58" rx="13"/></clipPath>
-  <g clip-path="url(#a)">
-    <path fill="#4fb4ea" d="M0 0h22v64H0z"/><path fill="#9ccfc4" d="M22 0h20v64H22z"/><path fill="#1f4b4b" d="M42 0h22v64H42z"/>
-  </g>
-  <path d="M21 14 L50 32 L21 50Z" fill="#ffd23f" stroke="#1b2130" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Kepala kucing berbentuk M dari Main Bentar. Warna kontras dan bentuk tebal supaya jelas di tab browser (16 piksel) -->
+  <rect width="64" height="64" rx="14" fill="#ffd23f"/>
+  <path d="M10 13L32 31L54 13V39Q54 55 38 55H26Q10 55 10 39Z" fill="#1b2130" stroke="#1b2130" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="21" cy="38" rx="5.5" ry="7" fill="#fff"/>
+  <ellipse cx="43" cy="38" rx="5.5" ry="7" fill="#fff"/>
+  <path d="M28 46H36L32 51Z" fill="#ff8fb8" stroke="#ff8fb8" stroke-width="3" stroke-linejoin="round"/>
 </svg>
