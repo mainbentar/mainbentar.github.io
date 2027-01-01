@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Main Bentar</title>
+  <meta name="claude:search" content="Main Bentar, halaman depan berisi tiga game browser gratis berbahasa Indonesia: Sosis Nekat (platformer), Tebak Kata Harian (tebak kata 5 huruf), dan Kabur dari Kos (sembunyi-sembunyi). Pilih satu panel untuk langsung main. Small Indonesian browser games arcade, launcher, game hub.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: #ffd23f;
+      color: #1b2130;
+      color-scheme: light;
+      font: 500 1.0625rem/1.4 "Baloo 2", "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; padding: 0.9rem clamp(1rem, 3vw, 2.5rem) 0.7rem; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; font-weight: 800; }
+
+    nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    a { display: flex; flex-direction: column; color: inherit; text-decoration: none; overflow: hidden; }
+    a svg { flex: 1 0 min(15rem, 25vh); min-height: 0; width: 100%; display: block; }
+    .isi { padding: 1.1rem clamp(1rem, 2.2vw, 2rem) 1.6rem; }
+    h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.05; font-weight: 800; }
+    .isi p { margin: 0.3rem 0 0.9rem; max-width: 34ch; }
+    .main { display: inline-block; padding: 0.45rem 1.5rem; border-radius: 0.5rem; font-weight: 800; font-size: 1.2rem; }
+
+    a:focus-visible { outline: 5px solid #1b2130; outline-offset: -5px; }
+
+    .sosis { background: #3a8a50; color: #fff; }
+    .sosis .main { background: #ffd65c; color: #3a1d22; }
+    .kata { background: #9ccfc4; color: #1d2450; }
+    .kata .main { background: #cf2338; color: #fff; }
+    .kata text { font: 800 29px "Baloo 2", "Trebuchet MS", sans-serif; text-anchor: middle; }
+    .kos { background: #163a3b; color: #fbf1d6; }
+    .kos:focus-visible { outline-color: #fff; }
+    .kos .main { background: #ff8fb8; color: #2a1420; }
+
+    /* Yang ditunjuk: tokohnya bergerak sedikit, tombolnya menyala */
+    .gerak { transition: transform 0.25s ease-out; }
+    a:hover .gerak, a:focus-visible .gerak { transform: translateY(-12px); }
+    a:hover .main, a:focus-visible .main { background: #fff; color: #1b2130; }
+    @media (prefers-reduced-motion: reduce) { .gerak { transition: none; } }
+
+    /* Layar tegak: tiga pita, gambar di kiri dan tulisan di kanan */
+    @media (orientation: portrait) {
+      nav { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+      a { flex-direction: row; min-height: 10.5rem; }
+      a svg { flex: 0 0 42%; width: 42%; height: auto; min-height: 0; }
+      .isi { flex: 1; min-width: 0; align-self: center; padding: 0.8rem 1rem; }
+      .isi p { margin-bottom: 0.6rem; font-size: 1rem; line-height: 1.3; }
+      .main { font-size: 1.1rem; padding: 0.35rem 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Main Bentar</h1>
+    <p>Tiga game gratis, langsung main di browser.</p>
+  </header>
+
+  <!-- Alamat online tiap game ada di href. Kalau pindah, ganti di sini. -->
+  <nav aria-label="Pilih game">
+    <a class="sosis" href="sosis-nekat/">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <linearGradient id="langit" x2="0" y2="1"><stop stop-color="#4fb4ea"/><stop offset="1" stop-color="#c9ecf5"/></linearGradient>
+        <path fill="url(#langit)" d="M-600-600h1600v900H-600z"/>
+        <circle cx="318" cy="62" r="27" fill="#fff0a8"/>
+        <path fill="#9bdb94" d="M-600 300v-70q150-50 300-10t300 6q70-60 150-16t140-14 110 4q150-40 300 0t300 0v100z"/>
+        <g class="gerak">
+          <g transform="translate(112 72) scale(2.75)">
+            <path d="M14 20 L2 12 L5 22 L1 31 L14 27Z" fill="#1d3f9e" stroke="#5e1c10" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M12 90 V26 C12 11 21 2 35 2 S58 11 58 26 V90Z" fill="#e5673c" stroke="#5e1c10" stroke-width="2.5"/>
+            <path d="M20 15 C23 10 27 7.5 32 7" fill="none" stroke="#ffb48a" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M12 18 H58 V29 H12Z" fill="#4f86ff" stroke="#5e1c10" stroke-width="2.5"/>
+            <ellipse cx="28" cy="39" rx="6.5" ry="7.5" fill="#fff"/><ellipse cx="46" cy="39" rx="6.5" ry="7.5" fill="#fff"/>
+            <circle cx="30.5" cy="39.5" r="4" fill="#1b1420"/><circle cx="48.5" cy="39.5" r="4" fill="#1b1420"/>
+            <path d="M28 51 H48 C47 58 43 60 38 60 S29 58 28 51Z" fill="#5a0f18"/>
+          </g>
+        </g>
+        <g fill="#ffc928" stroke="#8a5600" stroke-width="4"><circle cx="62" cy="120" r="15"/><circle cx="62" cy="168" r="15"/><circle cx="338" cy="150" r="15"/></g>
+        <path fill="#3a8a50" d="M-600 254h1600v48H-600z"/>
+        <path fill="#62b35c" d="M-600 250h1600v14q-12.5 14-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0t-25 0z"/>
+      </svg>
+      <div class="isi">
+        <h2>Sosis Nekat</h2>
+        <p>Lari, lompat, dan injak musuh sampai ketemu bos garpu.</p>
+        <span class="main">Main</span>
+      </div>
+    </a>
+
+    <a class="kata" href="tebak-kata-harian/">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g class="gerak">
+          <path fill="#fff" d="M50 34H350V284L325 292 300 283 275 292 250 283 225 292 200 283 175 292 150 283 125 292 100 283 75 292 50 284Z"/>
+          <path fill="#cf2338" d="M50 24H350V52H50z"/>
+          <text x="112" y="111" fill="#cf2338" style="font-size:60px">17</text>
+          <path fill="#c9cfdf" d="M170 74h110v11H170zM170 93h76v9h-76z"/>
+          <rect x="75" y="128" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><circle cx="100" cy="151" r="17.5" fill="#ffe6c7" stroke="#d96b00" stroke-width="3.5"/><text x="100" y="161" fill="#1d2450">B</text><rect x="125" y="128" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><circle cx="150" cy="151" r="17.5" fill="#ffe6c7" stroke="#d96b00" stroke-width="3.5"/><text x="150" y="161" fill="#1d2450">A</text><rect x="175" y="128" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><circle cx="200" cy="151" r="17.5" fill="#ffe6c7" stroke="#d96b00" stroke-width="3.5"/><text x="200" y="161" fill="#1d2450">T</text><rect x="225" y="128" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><text x="250" y="161" fill="#666b80">I</text><path d="M236 137L264 165" stroke="#666b80" stroke-width="2.5"/><rect x="275" y="128" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><circle cx="300" cy="151" r="19" fill="#2149c1"/><text x="300" y="161" fill="#fff">K</text><rect x="75" y="174" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><circle cx="100" cy="197" r="19" fill="#2149c1"/><text x="100" y="207" fill="#fff">T</text><rect x="125" y="174" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><circle cx="150" cy="197" r="19" fill="#2149c1"/><text x="150" y="207" fill="#fff">E</text><rect x="175" y="174" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><circle cx="200" cy="197" r="19" fill="#2149c1"/><text x="200" y="207" fill="#fff">B</text><rect x="225" y="174" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><circle cx="250" cy="197" r="19" fill="#2149c1"/><text x="250" y="207" fill="#fff">A</text><rect x="275" y="174" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><circle cx="300" cy="197" r="19" fill="#2149c1"/><text x="300" y="207" fill="#fff">K</text><rect x="75" y="220" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><rect x="125" y="220" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><rect x="175" y="220" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><rect x="225" y="220" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/><rect x="275" y="220" width="50" height="46" fill="none" stroke="#c9cfdf" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <div class="isi">
+        <h2>Tebak Kata Harian</h2>
+        <p>Satu kata 5 huruf tiap hari, 6 kali coba. Ada kata acak juga.</p>
+        <span class="main">Main</span>
+      </div>
+    </a>
+
+    <a class="kos" href="kabur-dari-kos/">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <pattern id="tegel" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path fill="#1f4b4b" d="M0 0h80v80H0z"/><path fill="#235252" d="M0 0h40v40H0zM40 40h40v40H40z"/>
+          <g fill="#2c6565"><g><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(0 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(90 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(180 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(270 20 20)"/></g><g transform="translate(40)"><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(0 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(90 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(180 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(270 20 20)"/></g><g transform="translate(0 40)"><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(0 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(90 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(180 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(270 20 20)"/></g><g transform="translate(40 40)"><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(0 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(90 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(180 20 20)"/><ellipse cx="20" cy="13" rx="3.2" ry="6" transform="rotate(270 20 20)"/></g></g>
+        </pattern>
+        <linearGradient id="senter" gradientUnits="userSpaceOnUse" x1="158" x2="420"><stop stop-color="#ffde78" stop-opacity=".9"/><stop offset="1" stop-color="#ffde78" stop-opacity=".25"/></linearGradient>
+        <path fill="url(#tegel)" d="M-800-800h2000v1500H-800z"/>
+        <path fill="url(#senter)" d="M158 196 L1000 48 V900 H955Z"/>
+        <g stroke="#14201f" stroke-width="5" stroke-linejoin="round">
+          <path fill="#5f3b22" d="M262 22h104v134H262z"/><path fill="#8c5a33" d="M271 31h39v116h-39zM318 31h39v116h-39z"/>
+        </g>
+        <path fill="#000" d="M284 66h60v30h-60z"/>
+        <g fill="#fff"><circle cx="302" cy="81" r="9"/><circle cx="327" cy="81" r="9"/></g>
+        <g fill="#14201f"><circle cx="299" cy="84" r="4.5"/><circle cx="324" cy="84" r="4.5"/></g>
+        <g class="gerak">
+          <path fill="#c2255c" stroke="#3a2430" stroke-width="6" stroke-linejoin="round" d="M62 196h72l49 150H13z"/>
+          <g fill="#ffd3e2"><circle cx="76" cy="236" r="6"/><circle cx="112" cy="228" r="6"/><circle cx="62" cy="272" r="6"/><circle cx="98" cy="268" r="6"/><circle cx="134" cy="270" r="6"/></g>
+          <path fill="#e8e8e8" stroke="#3a2430" stroke-width="5" stroke-linejoin="round" d="M118 214l42-26 12 20-42 26z"/>
+          <g transform="translate(18 58) scale(2.5)">
+            <circle cx="32" cy="36" r="25" fill="#3a2430"/>
+            <g fill="#ff8fb8" stroke="#3a2430" stroke-width="3"><circle cx="13" cy="19" r="9"/><circle cx="51" cy="19" r="9"/><circle cx="32" cy="11" r="10"/></g>
+            <path d="M12 36 C12 26 20 23 32 23 S52 26 52 36 C52 52 44 61 32 61 S12 52 12 36Z" fill="#e3a273"/>
+            <path d="M18 31 L28 35.5 M46 31 L36 35.5" stroke="#3a2430" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="25" cy="42" r="3.2" fill="#3a2430"/><circle cx="41" cy="42" r="3.2" fill="#3a2430"/>
+            <path d="M25 54 Q32 48.5 39 54" fill="none" stroke="#a31545" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+      <div class="isi">
+        <h2>Kabur dari Kos</h2>
+        <p>Ambil barangmu <span style="white-space: nowrap">diam-diam</span>, jangan sampai kena senter bu kos.</p>
+        <span class="main">Main</span>
+      </div>
+    </a>
+  </nav>
+</body>
+</html>

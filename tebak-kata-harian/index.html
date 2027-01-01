@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tebak Kata Harian</title>
+  <meta name="claude:search" content="Game tebak kata harian bahasa Indonesia: tebak satu kata 5 huruf dalam 6 kali coba. Ada kata baru tiap tanggal dan mode main bebas dengan kata acak. Tampilannya kalender sobek, huruf ditandai bulatan biru, cincin oranye, atau coretan. Daily five-letter word guessing puzzle game in Indonesian.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="kalender">
+    <header>
+      <div class="tanggal" id="tanggal"></div>
+      <div>
+        <h1>Tebak Kata Harian</h1>
+        <p id="keterangan"></p>
+      </div>
+    </header>
+
+    <div class="mode">
+      <button type="button" id="tombol-harian">Kata hari ini</button>
+      <button type="button" id="tombol-bebas">Main bebas</button>
+      <a href="../">Semua game</a>
+    </div>
+
+    <ul class="petunjuk" aria-label="Arti tanda">
+      <li><span class="contoh benar">A</span> posisi benar</li>
+      <li><span class="contoh geser">A</span> salah posisi</li>
+      <li><span class="contoh kosong">A</span> tidak ada</li>
+    </ul>
+
+    <div class="papan" id="papan" role="group" aria-label="Papan tebakan" tabindex="-1"></div>
+    <p class="pesan" id="pesan" role="status"></p>
+
+    <div class="keyboard" id="keyboard"></div>
+    <section class="hasil" id="hasil" hidden>
+      <p id="hasil-isi"></p>
+      <div class="aksi">
+        <button type="button" id="salin">Salin hasil</button>
+        <button type="button" id="main-lagi">Main lagi</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="src/words.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>

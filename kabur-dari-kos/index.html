@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kabur dari Kos</title>
+  <meta name="claude:search" content="Kabur dari Kos, game sembunyi-sembunyi 2D dilihat dari atas. Pemain pindah kos tengah malam: ambil semua barang, hindari cahaya senter penjaga kos, sembunyi di lemari, lalu lari ke gerbang sebelum waktu habis. Ada tiga denah. Pakai keyboard atau geser jari. Top-down stealth game in Indonesian.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="info">
+      <a id="home" href="../" aria-label="Semua game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg><span>Semua game</span></a>
+      <strong id="level-name"></strong>
+      <span id="todo"></span>
+      <span id="time"></span>
+      <button type="button" id="mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="nyala" d="M16 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13"/><path class="bisu" d="M16.5 9l5 6M21.5 9l-5 6"/></svg></button>
+    </div>
+    <div class="area">
+      <canvas id="game" width="1600" height="1040"></canvas>
+      <section class="papan" id="sign" role="dialog" aria-labelledby="sign-title">
+        <h1 id="sign-title"></h1>
+        <p id="sign-text"></p>
+        <div class="tombol" id="sign-buttons"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Script biasa (bukan module) supaya bisa dibuka langsung tanpa server. Urutan penting. -->
+  <script src="src/levels.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/draw.js"></script>
+  <script src="src/sounds.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

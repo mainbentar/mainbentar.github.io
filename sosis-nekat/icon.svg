@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ujung ikat kepala yang berkibar -->
+  <path d="M14 20 L2 12 L5 22 L1 31 L14 27Z" fill="#1d3f9e" stroke="#5e1c10" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Badan sosis -->
+  <path d="M12 62 V26 C12 11 21 2 35 2 S58 11 58 26 V62Z" fill="#e5673c" stroke="#5e1c10" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M21 14 C24 9 28 7 33 7" fill="none" stroke="#ffb48a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Ikat kepala -->
+  <path d="M12 18 H58 V29 H12Z" fill="#4f86ff" stroke="#5e1c10" stroke-width="3"/>
+  <!-- Mata dan mulut -->
+  <ellipse cx="28" cy="39" rx="6.5" ry="7.5" fill="#fff"/>
+  <ellipse cx="46" cy="39" rx="6.5" ry="7.5" fill="#fff"/>
+  <circle cx="30.5" cy="39.5" r="4" fill="#1b1420"/>
+  <circle cx="48.5" cy="39.5" r="4" fill="#1b1420"/>
+  <path d="M28 51 H48 C47 58 43 60 38 60 S29 58 28 51Z" fill="#5a0f18"/>
+</svg>

@@ -1,0 +1,75 @@
+// Denah 20 x 13 petak.
+// # dinding   . lantai   K kasur   M meja   T tanaman   L lemari (tempat sembunyi)
+// P pemain    * barang   G gerbang
+// Angka dan huruf kecil = titik patroli, dipakai di "route".
+const LEVELS = [
+  {
+    name: 'Kos Melati',
+    seconds: 60,
+    map: [
+      '####################',
+      '#P.KK#.*..L#KK..#.*#',
+      '#....#.....#....#..#',
+      '#L...#MM...#..*.#L.#',
+      '##.#####.####.####.#',
+      '#1................2#',
+      '#..T............T..#',
+      '##.####.#####.###.##',
+      '#...L#......#.....L#',
+      '#.*..#.MM...#.MM...#',
+      '#....#.MM.*.#......#',
+      '#KK..#4...........3#',
+      '##############GG####',
+    ],
+    items: ['laptop', 'gitar', 'sandal', 'bantal', 'magic com'],
+    guards: [{ look: 'ibu', route: '1234', start: 2, walk: 80, run: 130 }],
+  },
+  {
+    name: 'Kos Anggrek',
+    seconds: 65,
+    map: [
+      '####################',
+      '#..*#KK..#..*.#KK.P#',
+      '#L..#....#....#....#',
+      '#...#.*..#MM..#.L..#',
+      '#.####.#####.####.##',
+      '#1......T..T......2#',
+      '#..................#',
+      '#.##.####..####.##.#',
+      '#.#....L#..#L..*.#.#',
+      '#.#.MM..#..#..MM.#.#',
+      '#.#..*........*..#.#',
+      '#4.......TT.......3#',
+      '#GG#################',
+    ],
+    items: ['gitar', 'laptop', 'kipas', 'galon', 'sandal', 'bantal'],
+    guards: [
+      { look: 'ibu', route: '1234', start: 1, walk: 90, run: 135 },
+      { look: 'bapak', route: '42', start: 1, walk: 70, run: 120 },
+    ],
+  },
+  {
+    name: 'Kos Kamboja',
+    seconds: 75,
+    map: [
+      '####################',
+      '#KK.#.*.L#L.*.#.KKP#',
+      '#*..#....#....#....#',
+      '#...#MM..#..MM#L...#',
+      '##.####.###.####.###',
+      '#1................2#',
+      '#.####.######.####.#',
+      '#.#...*..##..*...#.#',
+      '#.#L.MM..3.....L.#.#',
+      '#.####.######.####.#',
+      '#a................b#',
+      '#.T..L..*..L....T.*#',
+      '#########GG#########',
+    ],
+    items: ['kipas', 'laptop', 'bantal', 'sandal', 'gitar', 'magic com', 'galon'],
+    guards: [
+      { look: 'ibu', route: '123', start: 0, walk: 90, run: 138 },
+      { look: 'bapak', route: 'ab', start: 1, walk: 75, run: 125 },
+    ],
+  },
+];

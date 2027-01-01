@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sosis Nekat</title>
+  <meta name="claude:search" content="Sosis Nekat, game platformer 2D di browser. Pemain mengendalikan sosis berikat kepala yang lari, lompat, injak musuh, dan ambil koin, hati, serta power up di banyak stage. Bisa dimainkan pakai keyboard atau tombol layar sentuh. Side-scrolling jump and run game, sausage hero.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-area">
+    <canvas id="game" width="1600" height="960"></canvas>
+    <a id="home-link" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg>Semua game</a>
+    <div id="top-bar">
+      <button id="menu-button" type="button" title="Ke menu" aria-label="Ke menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L3 11h2.5v9h4.5v-6h4v6h4.5v-9H21z"/></svg></button>
+      <button id="pause-button" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg></button>
+      <button id="music-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg></button>
+      <button id="sound-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg></button>
+    </div>
+  </div>
+  <div id="touch-controls" hidden>
+    <button class="arrow" type="button" data-action="left" aria-label="Kiri">&#9664;&#xFE0E;</button>
+    <button class="arrow" type="button" data-action="right" aria-label="Kanan">&#9654;&#xFE0E;</button>
+    <span class="push-right"></span>
+    <button id="touch-fire" type="button" data-action="fire" aria-label="Tembak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2.5-6.5 1.5 1 2 2 2 3.5C12 9 12.5 5 12 2z"/></svg></button>
+    <button type="button" data-action="jump" aria-label="Lompat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z"/></svg></button>
+  </div>
+
+  <!-- Script biasa (bukan module) supaya bisa dibuka langsung tanpa server. Urutan penting. -->
+  <script src="src/input.js"></script>
+  <script src="src/sounds.js"></script>
+  <script src="src/music.js"></script>
+  <script src="src/sprites.js"></script>
+  <script src="src/hats.js"></script>
+  <script src="src/costumes.js"></script>
+  <script src="src/ground.js"></script>
+  <script src="src/background.js"></script>
+  <script src="src/effects.js"></script>
+  <script src="src/level.js"></script>
+  <script src="src/player.js"></script>
+  <script src="src/items.js"></script>
+  <script src="src/blocks.js"></script>
+  <script src="src/enemies.js"></script>
+  <script src="src/boss.js"></script>
+  <script src="src/fireballs.js"></script>
+  <script src="src/endless.js"></script>
+  <script src="src/happenings.js"></script>
+  <script src="src/keys.js"></script>
+  <script src="src/menu.js"></script>
+  <script src="src/shop.js"></script>
+  <script src="src/touch.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
