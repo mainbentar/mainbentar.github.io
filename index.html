@@ -21,6 +21,12 @@
     header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; padding: 0.9rem clamp(1rem, 3vw, 2.5rem) 0.7rem; }
     h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; font-weight: 800; }
 
+    #musik { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; align-self: center; padding: 0.3rem 0.9rem; border: 0; border-radius: 0.5rem; background: #1b2130; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+    #musik:hover { background: #fff; color: #1b2130; }
+    #musik:focus-visible { outline: 4px solid #1b2130; outline-offset: 3px; }
+    #musik svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #musik:not(.mati) .bisu, #musik.mati .nyala { display: none; }
+
     nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     a { display: flex; flex-direction: column; color: inherit; text-decoration: none; overflow: hidden; }
     a svg { flex: 1 0 min(15rem, 25vh); min-height: 0; width: 100%; display: block; }
@@ -48,6 +54,7 @@
 
     /* Layar tegak: tiga pita, gambar di kiri dan tulisan di kanan */
     @media (orientation: portrait) {
+      header p { order: 1; width: 100%; }
       nav { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
       a { flex-direction: row; min-height: 10.5rem; }
       a svg { flex: 0 0 42%; width: 42%; height: auto; min-height: 0; }
@@ -73,6 +80,7 @@
   <header>
     <h1>Main Bentar</h1>
     <p>Tiga game gratis, langsung main di browser.</p>
+    <button type="button" id="musik" class="mati" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="nyala" d="M16 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13"/><path class="bisu" d="M16.5 9l5 6M21.5 9l-5 6"/></svg>Musik</button>
   </header>
 
   <!-- Alamat online tiap game ada di href. Kalau pindah, ganti di sini. -->
@@ -158,5 +166,157 @@
       </div>
     </a>
   </nav>
+
+  <script>
+    // Musik halaman depan, dibuat langsung oleh browser tanpa file audio.
+    // Satu baris melodi = satu birama: nama nada, "-" = nada diteruskan, "." = diam. chords = satu akor per birama.
+    // bass dan iringan = ketukan ke berapa bunyinya di tiap birama.
+    const SONGS = [
+      { // Riang, seperti jalan pagi
+        stepTime: 0.15, wave: 'square', volume: 0.022, bass: [0, 4], iringan: [2, 6],
+        chords: 'C Am F G C Am F G F G Em Am F G C C',
+        melody: [
+          'E5 . G5 . C6 . G5 .', 'A5 . G5 E5 C5 - . .', 'F5 . A5 . C6 . A5 .', 'G5 . D5 . G5 - . .',
+          'E5 . G5 . C6 . G5 .', 'A5 . C6 . E6 - . .', 'D6 . C6 A5 F5 . A5 .', 'B5 . G5 . D5 - . .',
+          'C6 C6 . A5 F5 . A5 .', 'B5 B5 . G5 D5 . G5 .', 'B5 . G5 . E5 . G5 .', 'C6 . A5 . E5 - . .',
+          'A5 . F5 . A5 C6 . .', 'B5 . G5 . B5 D6 . .', 'E6 . C6 . G5 . E5 .', 'C6 - . . . . . .',
+        ],
+      },
+      { // Santai di pantai, nadanya jatuh di sela ketukan
+        stepTime: 0.165, wave: 'triangle', volume: 0.06, bass: [0, 3, 6], iringan: [2, 4, 7],
+        chords: 'G C D G G C D G Em C G D Em C D G',
+        melody: [
+          'D5 . . G5 . . B5 .', 'C6 . . B5 . G5 . .', 'A5 . . F#5 . . A5 .', 'B5 - . G5 . . . .',
+          'D5 . . G5 . . B5 .', 'E6 . . D6 . C6 . .', 'A5 . . C6 . . F#5 .', 'G5 - - . . . . .',
+          'B5 . B5 . . G5 . .', 'C6 . C6 . . G5 . .', 'B5 . . D6 . . B5 .', 'A5 - . F#5 . . . .',
+          'G5 . . B5 . . E6 .', 'E6 . . C6 . G5 . .', 'D6 . . A5 . F#5 . .', 'G5 - - . . . . .',
+        ],
+      },
+      { // Ayunan enam ketukan, seperti komidi putar
+        stepTime: 0.15, wave: 'triangle', volume: 0.06, bass: [0, 3], iringan: [1, 2, 4, 5],
+        chords: 'F Bb C F Dm Gm C F Bb F C Dm Bb F C F',
+        melody: [
+          'C5 . F5 A5 . F5', 'D5 . F5 Bb5 - .', 'C6 . Bb5 G5 . E5', 'F5 - . A5 - .',
+          'A5 . F5 D5 . F5', 'G5 . Bb5 D6 - .', 'C6 . G5 E5 . G5', 'F5 - - . . .',
+          'D6 . Bb5 F5 . Bb5', 'C6 . A5 F5 - .', 'E5 . G5 C6 . G5', 'A5 - . F5 - .',
+          'Bb5 . D6 F6 . D6', 'C6 . A5 C6 - .', 'Bb5 . G5 E5 . G5', 'F5 - - . . .',
+        ],
+      },
+      { // Lari-larian, paling lincah
+        stepTime: 0.13, wave: 'square', volume: 0.022, bass: [0, 2, 4, 6], iringan: [1, 3, 5, 7],
+        chords: 'D A Bm G D A G A G D G A Bm G A D',
+        melody: [
+          'F#5 . A5 D6 . A5 F#5 .', 'E5 . A5 C#6 . A5 E5 .', 'D5 F#5 B5 . F#5 B5 . .', 'B5 . G5 . D5 - . .',
+          'F#5 . A5 D6 . A5 D6 .', 'E6 . C#6 . A5 - . .', 'B5 . D6 B5 G5 . B5 .', 'C#6 - A5 . E5 . . .',
+          'G5 G5 B5 . D6 . B5 .', 'A5 A5 F#5 . D5 . F#5 .', 'B5 . G5 B5 D6 . G5 .', 'A5 . C#6 . E6 - . .',
+          'D6 . B5 . F#5 . B5 .', 'D6 . B5 . G5 . B5 .', 'C#6 . E6 . C#6 A5 . .', 'D6 - - . . . . .',
+        ],
+      },
+      { // Jenaka, langkahnya melompat-lompat
+        stepTime: 0.16, wave: 'square', volume: 0.022, bass: [0, 4, 7], iringan: [2, 6],
+        chords: 'Bb Gm Eb F Bb Gm Eb F Eb Bb F Gm Eb F Bb Bb',
+        melody: [
+          'D5 . . D5 F5 . Bb5 .', 'D6 . Bb5 . G5 - . .', 'G5 . . G5 Bb5 . Eb6 .', 'C6 . A5 . F5 - . .',
+          'D5 . . D5 F5 . Bb5 .', 'D6 . . Bb5 D6 . G5 .', 'Eb6 . D6 . Bb5 . G5 .', 'F5 . A5 . C6 - . .',
+          'Eb6 Eb6 . Bb5 G5 . . .', 'D6 D6 . Bb5 F5 . . .', 'C6 . A5 . F5 . A5 .', 'Bb5 . G5 . D5 - . .',
+          'G5 Bb5 Eb6 . Bb5 G5 . .', 'A5 C6 F6 . C6 A5 . .', 'D6 . Bb5 . F5 . D5 .', 'Bb5 - . . . . . .',
+        ],
+      },
+    ];
+    const REPEATS = 2;  // tiap lagu diputar dua kali, lalu ganti
+    const AHEAD = 0.3;  // nada dijadwalkan segini detik di depan supaya tidak tersendat
+    const SAVE_KEY = 'main-bentar-musik';
+    const button = document.getElementById('musik');
+
+    let audio, output;
+    let wanted = true; // pilihan pemain
+    try { wanted = localStorage.getItem(SAVE_KEY) !== 'mati'; } catch { /* penyimpanan diblokir: nyala */ }
+    let songIndex = Math.floor(Math.random() * SONGS.length); // mulai dari lagu acak, lalu berurutan
+    let step = 0;
+    let nextTime = 0;
+
+    // Nomor nada dari C: "F#" jadi 6, "Bb" jadi 10
+    const semitoneOf = (name) => ({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 })[name[0]] + (name[1] === '#' ? 1 : name[1] === 'b' ? -1 : 0);
+    const frequencyOf = (semitone, octave) => 440 * 2 ** ((semitone - 9) / 12 + octave - 4);
+
+    function tone(wave, frequency, length, volume, endFrequency = frequency) {
+      const note = audio.createOscillator();
+      const gain = audio.createGain();
+      note.type = wave;
+      note.frequency.setValueAtTime(frequency, nextTime);
+      note.frequency.linearRampToValueAtTime(endFrequency, nextTime + length);
+      gain.gain.setValueAtTime(volume, nextTime);
+      gain.gain.linearRampToValueAtTime(0, nextTime + length);
+      note.connect(gain).connect(output);
+      note.start(nextTime);
+      note.stop(nextTime + length);
+    }
+
+    function playStep({ stepTime, wave, volume, bass, iringan, chords, melody }) {
+      const barLength = melody[0].split(' ').length;
+      const bar = Math.floor(step / barLength) % melody.length;
+      const beat = step % barLength;
+      const notes = melody[bar].split(' ');
+      if (!'.-'.includes(notes[beat])) {
+        let length = 1;
+        while (notes[beat + length] === '-') length++;
+        tone(wave, frequencyOf(semitoneOf(notes[beat]), Number(notes[beat].at(-1))), stepTime * length * 0.95, volume);
+      }
+      const chord = chords.split(' ')[bar];
+      const root = semitoneOf(chord);
+      if (bass.includes(beat)) {
+        tone('triangle', frequencyOf(beat ? root - 5 : root, 3), stepTime * 1.4, 0.055);
+        tone('sine', 150, 0.09, 0.06, 45);
+      }
+      if (iringan.includes(beat)) for (const up of [0, chord.endsWith('m') ? 3 : 4, 7]) tone('triangle', frequencyOf(root + up, 4), stepTime * 0.7, 0.016);
+    }
+
+    function schedule() {
+      if (!audio || audio.state !== 'running') return;
+      nextTime = Math.max(nextTime, audio.currentTime);
+      while (nextTime < audio.currentTime + AHEAD) {
+        const song = SONGS[songIndex];
+        playStep(song);
+        nextTime += song.stepTime;
+        step++;
+        if (step === song.melody.length * song.melody[0].split(' ').length * REPEATS) {
+          step = 0;
+          songIndex = (songIndex + 1) % SONGS.length;
+        }
+      }
+    }
+
+    // Diam waktu dimatikan atau tabnya ditinggal. Kalau browser belum mengizinkan, menunggu sentuhan pertama.
+    function applyMusic() {
+      if (wanted && !document.hidden) {
+        if (!audio) {
+          audio = new AudioContext();
+          output = audio.createGain();
+          output.connect(audio.destination);
+          audio.addEventListener('statechange', showState);
+        }
+        audio.resume();
+      } else audio?.suspend();
+      showState();
+    }
+
+    const isPlaying = () => wanted && audio?.state === 'running';
+    function showState() {
+      button.classList.toggle('mati', !isPlaying());
+      button.setAttribute('aria-pressed', isPlaying());
+      button.title = isPlaying() ? 'Matikan musik' : 'Nyalakan musik';
+    }
+
+    button.addEventListener('click', () => {
+      wanted = !isPlaying();
+      try { localStorage.setItem(SAVE_KEY, wanted ? 'nyala' : 'mati'); } catch { /* berlaku sampai halaman ditutup */ }
+      applyMusic();
+    });
+    document.addEventListener('pointerup', (e) => { if (!isPlaying() && !e.target.closest('a, button')) applyMusic(); });
+    document.addEventListener('keydown', (e) => { if (!isPlaying() && e.key !== 'Enter' && e.key !== ' ') applyMusic(); });
+    document.addEventListener('visibilitychange', applyMusic);
+    setInterval(schedule, 100);
+    applyMusic();
+  </script>
 </body>
 </html>
