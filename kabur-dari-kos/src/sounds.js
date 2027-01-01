@@ -13,6 +13,11 @@ const SOUNDS = {
   ketahuan: { wave: 'sawtooth', notes: [[520, 300, 0.14], [390, 220, 0.16], [260, 70, 0.4]] },
   menang: { wave: 'triangle', notes: [[523, 523, 0.1], [784, 784, 0.1], [659, 659, 0.1], [1047, 1047, 0.35]] },
   telat: { wave: 'sawtooth', notes: [[70, 125, 0.45], [95, 150, 0.45], [150, 60, 0.7]] }, // motor ojek menjauh
+  klik: { wave: 'triangle', notes: [[520, 700, 0.06]] },
+  curiga: { wave: 'triangle', notes: [[330, 330, 0.08], [440, 590, 0.16]] }, // "hm?"
+  sembunyi: { wave: 'triangle', notes: [[240, 330, 0.12], [170, 80, 0.1]] }, // pintu lemari: derit lalu duk
+  keluar: { wave: 'triangle', notes: [[170, 300, 0.12]] },
+  detik: { wave: 'triangle', notes: [[1200, 1000, 0.04]] },
 };
 
 let audio;
@@ -24,7 +29,7 @@ function unlockAudio() {
   if (audio.state !== 'running') audio.resume();
 }
 
-function playNote(wave, from, to, start, length, volume) {
+function playNote(wave, from, to, start, length, volume, output = audio.destination) {
   const note = audio.createOscillator();
   const gain = audio.createGain();
   note.type = wave;
@@ -32,7 +37,7 @@ function playNote(wave, from, to, start, length, volume) {
   note.frequency.exponentialRampToValueAtTime(to, start + length);
   gain.gain.setValueAtTime(volume, start);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
-  note.connect(gain).connect(audio.destination);
+  note.connect(gain).connect(output);
   note.start(start);
   note.stop(start + length);
 }
@@ -44,6 +49,12 @@ function playSound(name) {
     playNote(SOUNDS[name].wave, from, to, start, length, VOLUME);
     start += length;
   }
+}
+
+// Langkah pemain: pelan dan pendek, supaya tidak tertukar dengan langkah penjaga.
+function playOwnStep() {
+  if (muted || !audio) return;
+  playNote('sine', 620, 300, audio.currentTime, 0.04, 0.05);
 }
 
 // Makin dekat makin keras. Nadanya tidak terlalu rendah supaya kedengaran di speaker HP.

@@ -25,7 +25,7 @@ Ambil semua barangmu, lalu lari ke gerbang sebelum ojeknya pergi. Gerbang baru t
 
 Ada tiga kos yang makin susah, dan semuanya bisa langsung dipilih. Waktu tercepat tiap kos tersimpan di browser dan muncul di papan pilih kos.
 
-Langkah penjaga terdengar makin keras waktu dia mendekat, jadi suara ikut membantu.
+Langkah penjaga terdengar makin keras waktu dia mendekat, jadi suara ikut membantu. Musiknya beda di tiap kos, berubah tegang waktu kamu dikejar, dan makin cepat di 15 detik terakhir.
 
 ## Isi folder
 
@@ -36,6 +36,7 @@ Langkah penjaga terdengar makin keras waktu dia mendekat, jadi suara ikut memban
 - `src/levels.js`: denah, barang, dan rute patroli tiap kos
 - `src/game.js`: aturan main
 - `src/draw.js`: gambar
-- `src/sounds.js`: suara
+- `src/sounds.js`: efek suara
+- `src/music.js`: musik latar
 - `src/fullscreen.js`: tombol layar penuh, otomatis di HP
 - `src/main.js`: tombol, sentuhan, papan pesan, dan rekor

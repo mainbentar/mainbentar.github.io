@@ -8,6 +8,7 @@ const KEYS = {
   ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1],
 };
 const STICK_SIZE = 45; // jarak geser jari untuk lari penuh, dalam pixel layar
+const HURRY_TIME = 15; // sisa detik waktu mulai mepet
 
 const held = new Set();
 let stick = null; // { id, startX, startY, x, y }
@@ -79,7 +80,7 @@ function showSign(title, text, buttons) {
       small.textContent = note;
       button.append(small);
     }
-    button.addEventListener('click', action);
+    button.addEventListener('click', () => { unlockAudio(); playSound('klik'); action(); });
     return button;
   }));
   $('sign').hidden = false;
@@ -139,10 +140,12 @@ function drawInfo() {
   set('level-name', level.name);
   set('todo', left.length ? `Cari: ${left.join(', ')}` : 'Lengkap! Lari ke gerbang.');
   set('time', `Ojek nunggu ${clockText(timeLeft)}`);
-  $('time').className = timeLeft <= 15 ? 'mepet' : '';
+  $('time').className = timeLeft <= HURRY_TIME ? 'mepet' : '';
 }
 
 // ---------- Masukan ----------
+
+for (const type of ['click', 'touchend', 'keydown']) window.addEventListener(type, unlockAudio);
 
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -182,17 +185,22 @@ $('mute').addEventListener('click', () => {
 // ---------- Putaran ----------
 
 const countTaken = () => items.filter((item) => item.taken).length;
-const countSteps = (guard) => Math.floor(guard.steps * 14 / Math.PI); // seirama dengan ayunan kaki di draw.js
+const countSteps = (who) => Math.floor(who.steps * 14 / Math.PI); // seirama dengan ayunan kaki di draw.js
 
 // Satu langkah permainan, lalu bunyikan apa yang baru terjadi.
 function updateWithSound(dt) {
   const taken = countTaken();
-  const before = guards.map((guard) => ({ mode: guard.mode, steps: countSteps(guard) }));
+  const before = guards.map((guard) => ({ mode: guard.mode, notice: guard.notice, steps: countSteps(guard) }));
+  const own = { steps: countSteps(player), hidden: player.hidden, second: Math.ceil(timeLeft) };
   update(dt, ...readInput());
   if (countTaken() > taken) playSound(allTaken() ? 'complete' : 'pick');
+  if (countSteps(player) > own.steps) playOwnStep();
+  if (player.hidden !== own.hidden) playSound(player.hidden ? 'sembunyi' : 'keluar');
+  if (!result && timeLeft <= HURRY_TIME && Math.ceil(timeLeft) < own.second) playSound('detik');
   guards.forEach((guard, i) => {
     const chasing = guard.mode === 'chase';
     if (chasing && before[i].mode !== 'chase') playSound('alert');
+    if (!chasing && guard.notice > 0 && !before[i].notice) playSound('curiga');
     if (countSteps(guard) > before[i].steps) playStep(Math.hypot(guard.x - player.x, guard.y - player.y), chasing);
   });
 }
@@ -206,6 +214,7 @@ function frame(now) {
     drawInfo();
     if (result) showResult();
   }
+  updateMusic();
   drawStick();
   draw(now / 1000);
   requestAnimationFrame(frame);
