@@ -187,15 +187,17 @@ $('mute').addEventListener('click', () => {
 const countTaken = () => items.filter((item) => item.taken).length;
 const countSteps = (who) => Math.floor(who.steps * 14 / Math.PI); // seirama dengan ayunan kaki di draw.js
 
+const inCupboard = () => tileAt(player.x, player.y) === 'L';
+
 // Satu langkah permainan, lalu bunyikan apa yang baru terjadi.
 function updateWithSound(dt) {
   const taken = countTaken();
   const before = guards.map((guard) => ({ mode: guard.mode, notice: guard.notice, steps: countSteps(guard) }));
-  const own = { steps: countSteps(player), hidden: player.hidden, second: Math.ceil(timeLeft) };
+  const own = { steps: countSteps(player), inCupboard: inCupboard(), second: Math.ceil(timeLeft) };
   update(dt, ...readInput());
   if (countTaken() > taken) playSound(allTaken() ? 'complete' : 'pick');
   if (countSteps(player) > own.steps) playOwnStep();
-  if (player.hidden !== own.hidden) playSound(player.hidden ? 'sembunyi' : 'keluar');
+  if (inCupboard() !== own.inCupboard) playCupboard(inCupboard());
   if (!result && timeLeft <= HURRY_TIME && Math.ceil(timeLeft) < own.second) playSound('detik');
   guards.forEach((guard, i) => {
     const chasing = guard.mode === 'chase';

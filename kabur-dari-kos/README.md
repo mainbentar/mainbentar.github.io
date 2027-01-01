@@ -25,7 +25,7 @@ Ambil semua barangmu, lalu lari ke gerbang sebelum ojeknya pergi. Gerbang baru t
 
 Ada tiga kos yang makin susah, dan semuanya bisa langsung dipilih. Waktu tercepat tiap kos tersimpan di browser dan muncul di papan pilih kos.
 
-Langkah penjaga terdengar makin keras waktu dia mendekat, jadi suara ikut membantu. Musiknya beda di tiap kos, berubah tegang waktu kamu dikejar, dan makin cepat di 15 detik terakhir.
+Langkah penjaga terdengar makin keras waktu dia mendekat, jadi suara ikut membantu. Musiknya mencekam dan beda di tiap kos, berubah jadi cepat waktu kamu dikejar, dan makin cepat di 15 detik terakhir.
 
 ## Isi folder
 
