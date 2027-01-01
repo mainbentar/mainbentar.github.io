@@ -13,6 +13,7 @@ const HURRY_TIME = 15; // sisa detik waktu mulai mepet
 const held = new Set();
 let stick = null; // { id, startX, startY, x, y }
 let playing = false;
+let paused = false;
 let levelIndex = 0; // di Mode Nekat cuma menentukan lagunya
 let night = 0; // malam ke berapa di Mode Nekat, 0 = kos biasa
 let lives = 0;
@@ -71,7 +72,7 @@ const clockText = (seconds) => `${Math.floor(Math.ceil(seconds) / 60)}:${String(
 // ---------- Papan pesan ----------
 
 function showSign(title, text, buttons) {
-  playing = false;
+  playing = paused = false;
   $('sign-title').textContent = title;
   $('sign-text').textContent = text;
   $('sign-buttons').replaceChildren(...buttons.map(([label, action, note]) => {
@@ -116,6 +117,36 @@ function start(next) {
   $('sign').hidden = true;
   document.activeElement.blur();
   playing = true;
+  paused = false;
+}
+
+// ---------- Jeda ----------
+
+const restart = () => play(levelIndex);
+
+function pause() {
+  const keys = touchMode ? '' : `\n\nEsc lanjut, ${night ? '' : 'R ulang, '}Q ke menu.`;
+  showSign('Jeda', (night ? `Malam ${night}: ${level.name}. Kalau ke menu, Mode Nekat mulai lagi dari malam 1.` : level.name) + keys,
+    [['Lanjut', resume], ...(night ? [] : [['Ulang', restart]]), ['Ke menu', showMenu]]);
+  paused = true;
+}
+
+function resume() {
+  paused = false;
+  held.clear();
+  stick = null;
+  $('sign').hidden = true;
+  document.activeElement.blur();
+  playing = true;
+}
+
+function drawPauseButton() {
+  const title = paused ? 'Lanjut (Esc)' : 'Jeda (Esc)';
+  $('pause').hidden = !playing && !paused;
+  if ($('pause').title === title) return;
+  $('pause').classList.toggle('jeda', paused);
+  $('pause').title = title;
+  $('pause').setAttribute('aria-label', title);
 }
 
 // ---------- Mode Nekat ----------
@@ -222,10 +253,16 @@ for (const type of ['click', 'touchend', 'keydown']) window.addEventListener(typ
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.code === 'KeyM' && !e.repeat) setMuted(!muted);
+  if (paused && !e.repeat) {
+    if (e.code === 'Escape') resume();
+    else if (e.code === 'KeyR' && !night) restart();
+    else if (e.code === 'KeyQ') showMenu();
+    return;
+  }
   if (!playing) return;
   if (KEYS[e.code]) { held.add(e.code); e.preventDefault(); }
-  else if (e.code === 'KeyR' && !e.repeat && !night) play(levelIndex);
-  else if (e.code === 'Escape') showMenu();
+  else if (e.code === 'KeyR' && !e.repeat && !night) restart();
+  else if (e.code === 'Escape' && !e.repeat) pause();
 });
 document.addEventListener('keyup', (e) => held.delete(e.code));
 window.addEventListener('blur', () => { held.clear(); stick = null; });
@@ -248,6 +285,8 @@ canvas.addEventListener('pointermove', (e) => {
 for (const type of ['pointerup', 'pointercancel']) {
   canvas.addEventListener(type, (e) => { if (stick?.id === e.pointerId) stick = null; });
 }
+
+$('pause').addEventListener('click', () => (paused ? resume() : pause()));
 
 $('mute').addEventListener('click', () => {
   setMuted(!muted);
@@ -291,6 +330,7 @@ function frame(now) {
   }
   updateMusic();
   drawStick();
+  drawPauseButton();
   draw(now / 1000);
   requestAnimationFrame(frame);
 }

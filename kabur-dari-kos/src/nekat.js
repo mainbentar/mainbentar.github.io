@@ -39,7 +39,7 @@ const around = ({ c, r }) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dc, dr]) =
 // Belah kotak jadi kamar-kamar dengan tembok di antaranya. Kamar terkecil 3 x 3.
 function splitRooms(box) {
   const canCols = box.w >= 7, canRows = box.h >= 7;
-  if (!(canCols || canRows) || (box.w <= 8 && box.h <= 5 && Math.random() < 0.3)) return [box];
+  if (!(canCols || canRows) || (box.w * box.h <= 24 && Math.random() < 0.3)) return [box];
   if (canCols && (!canRows || Math.random() < box.w / (box.w + box.h * 1.5))) {
     const w = randomInt(3, box.w - 4);
     return [...splitRooms({ ...box, w }), ...splitRooms({ ...box, c: box.c + w + 1, w: box.w - w - 1 })];
@@ -131,25 +131,45 @@ function placeGate(map) {
   return gate.map(inside);
 }
 
-// Perabot tidak boleh menutup pintu atau memutus jalan.
+// Tiap kamar paling banyak satu kasur, satu meja, dan satu lemari, semuanya menempel tembok.
+// Ruangan terbesar jadi ruang makan: satu meja di tengah. Perabot tidak boleh menutup pintu atau memutus jalan.
 function furnish(map, rooms, reserved, lockers) {
-  const put = (room, ch) => {
-    const wide = ch === 'K' || ch === 'M';
-    for (let attempt = 0; attempt < 12; attempt++) {
-      const spot = { c: randomInt(room.c, room.c + room.w - (wide ? 2 : 1)), r: randomInt(room.r, room.r + room.h - 1) };
-      const spots = wide ? [spot, { c: spot.c + 1, r: spot.r }] : [spot];
-      if (!spots.every(({ c, r }) => map[r][c] === '.' && !reserved.has(`${c},${r}`))) continue;
-      if (wide && (map[spot.r][spot.c - 1] === ch || map[spot.r][spot.c + 2] === ch)) continue; // gambarnya bakal menyatu
-      if (ch === 'L' && !around(spot).some(({ c, r }) => map[r][c] === '#')) continue;
+  const isWall = (c, r) => map[r][c] === '#';
+  // rate memberi nilai tiap tempat: makin besar makin cocok, 0 = tidak boleh
+  const put = (room, ch, rate) => {
+    const w = ch === 'K' || ch === 'M' ? 2 : 1;
+    const options = [];
+    for (let r = room.r; r < room.r + room.h; r++) for (let c = room.c; c <= room.c + room.w - w; c++) {
+      const spots = Array.from({ length: w }, (_, i) => ({ c: c + i, r }));
+      if (!spots.every((s) => map[s.r][s.c] === '.' && !reserved.has(`${s.c},${s.r}`))) continue;
+      const score = rate(c, r);
+      if (score) options.push({ spots, score });
+    }
+    for (const { spots } of shuffle(options).sort((a, b) => b.score - a.score)) {
       for (const { c, r } of spots) map[r][c] = ch;
-      if (isConnected(map)) return true;
+      if (isConnected(map)) return spots[0];
       for (const { c, r } of spots) map[r][c] = '.';
     }
-    return false;
+    return null;
   };
-  const order = shuffle(rooms);
-  for (let i = 0, placed = 0; placed < lockers && i < 30; i++) if (put(order[i % order.length], 'L')) placed++;
-  for (const room of rooms) for (let n = Math.round(room.w * room.h / 9); n > 0; n--) put(room, pickRandom('KKMMT'));
+  const atCorner = (c, r) => (isWall(c, r - 1) || isWall(c, r + 1)) && (isWall(c - 1, r) || isWall(c + 1, r));
+  const putLocker = (room) => {
+    const spot = put(room, 'L', (c, r) => isWall(c, r - 1) && map[r + 1][c] === '.');
+    if (spot) reserved.add(`${spot.c},${spot.r + 1}`); // depan pintunya dikosongkan
+    return spot !== null;
+  };
+
+  const [dining, ...bedrooms] = [...rooms].sort((a, b) => b.w * b.h - a.w * a.h);
+  const middle = { c: dining.c + dining.w / 2 - 1, r: dining.r + (dining.h - 1) / 2 };
+  put(dining, 'M', (c, r) => 1 / (1 + Math.abs(c - middle.c) + Math.abs(r - middle.r)));
+  for (const room of shuffle(bedrooms)) {
+    // Kasur di pojok, bantalnya menempel tembok kiri kalau bisa
+    put(room, 'K', (c, r) => (isWall(c, r - 1) || isWall(c, r + 1) ? 1 : 0) + (isWall(c - 1, r) ? 2 : 0) + (isWall(c + 2, r) ? 1 : 0));
+    if (lockers > 0 && putLocker(room)) lockers--;
+    if (room.w * room.h >= 12) put(room, 'M', (c, r) => (isWall(c, r - 1) && isWall(c + 1, r - 1) ? 1 : 0));
+  }
+  if (lockers > 0) putLocker(dining);
+  for (const room of rooms) if (room === dining || Math.random() < 0.4) put(room, 'T', (c, r) => (atCorner(c, r) ? 1 : 0));
 }
 
 // ---------- Isi satu malam ----------

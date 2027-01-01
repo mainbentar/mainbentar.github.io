@@ -45,6 +45,9 @@ main { position: relative; height: 100%; }
 .info button:hover { background: rgba(255, 255, 255, 0.12); }
 .info button:focus-visible { outline: 3px solid var(--papan); }
 .info button svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#pause .stop { stroke-width: 4; }
+#pause .main { fill: currentColor; }
+#pause.jeda .stop, #pause:not(.jeda) .main { display: none; }
 #mute path:first-child { fill: currentColor; }
 #mute:not(.mati) .bisu, #mute.mati .nyala { display: none; }
 

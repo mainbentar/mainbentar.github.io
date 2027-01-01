@@ -11,7 +11,7 @@ Ambil semua barangmu, lalu lari ke gerbang sebelum ojeknya pergi. Gerbang baru t
 - Gerak: panah atau WASD
 - Di HP: pakai joystick di kiri bawah, atau geser jari di mana saja. Joystick meredup kalau tidak dipakai. Tampilannya selalu landscape, jadi miringkan HP-nya
 - Ulang: R
-- Pilih kos lain: Esc
+- Jeda: Esc, atau tombol jeda di kanan atas. Di layar jeda: Esc lanjut, R ulang, Q ke menu
 - Suara nyala/mati: M, atau tombol pengeras suara di atas denah
 - Ke halaman depan semua game: tombol "Semua game" di kiri atas (butuh internet)
 
@@ -35,7 +35,8 @@ Kosnya tidak habis-habis. Denah, jenis tempat, barang, penjaga, rute patroli, ta
 - Targetnya ganti-ganti: ambil semua barang, ambil sebagian saja, atau ambil berurutan (yang belum gilirannya kelihatan pudar).
 - Tiap malam ketiga ada tantangan berhadiah 1 nyawa (maksimal 5): jangan sampai dikejar, jangan masuk lemari, atau sisakan waktu.
 - Tiap denah dicoba dulu oleh pencari jalan. Yang dipakai cuma denah yang punya rute sampai gerbang tanpa kena senter sama sekali.
-- Tombol R tidak berlaku di sini.
+- Tombol R tidak berlaku di sini. Ke menu berarti mulai lagi dari malam pertama.
+- Tiap kamar paling banyak punya satu kasur, satu meja, dan satu lemari. Ruangan terbesar jadi ruang makan.
 
 ## Isi folder
 

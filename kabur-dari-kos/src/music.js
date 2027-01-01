@@ -215,6 +215,7 @@ function chooseSong() {
 // Dipanggil tiap frame. Ganti lagu selalu mulai dari awal lagunya.
 function updateMusic() {
   if (!audio || audio.state !== 'running') return;
+  if (paused) return; // setelah jeda, lagunya lanjut dari tempat berhenti
   const song = chooseSong();
   if (song !== currentSong) {
     // Jalur baru, supaya nada lagu lama yang sudah dijadwalkan tidak ikut bunyi
