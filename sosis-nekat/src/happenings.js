@@ -117,8 +117,8 @@ function drawHappening(ctx) {
   if (happening.kind === "wind" && happening.warning <= 0) {
     for (let i = 0; i < 16; i++) {
       const travelled = i * 137 + animationTime() * (500 + (i % 4) * 90);
-      const x = travelled % (VIEW_WIDTH + 120);
-      const left = happening.dir > 0 ? x - 120 : VIEW_WIDTH - x;
+      const x = travelled % (screenWidth + 120);
+      const left = happening.dir > 0 ? x - 120 : screenWidth - x;
       const long = 60 + (i % 3) * 30;
       const y = 60 + ((i * 71) % 330);
       const fade = ["rgba(255, 255, 255, 0)", "rgba(255, 255, 255, 0.8)"];
@@ -135,6 +135,6 @@ function drawHappening(ctx) {
   ctx.strokeStyle = "#14161f";
   ctx.fillStyle = "#ffd23f";
   const text = happening.kind === "wind" ? `${title} ${arrow}` : title;
-  ctx.strokeText(text, VIEW_WIDTH / 2, 130);
-  ctx.fillText(text, VIEW_WIDTH / 2, 130);
+  ctx.strokeText(text, screenWidth / 2, 130);
+  ctx.fillText(text, screenWidth / 2, 130);
 }

@@ -123,11 +123,14 @@ function drawTitle(text, y, size) {
   ctx.fillText(text, VIEW_WIDTH / 2, y);
 }
 
-function drawMenu() {
-  for (let col = 0; col < VIEW_WIDTH / TILE; col++) {
+function drawMenuGround() {
+  for (let col = 0; col < screenWidth / TILE; col++) {
     drawGround(ctx, "day", col, 13, { top: true });
     drawGround(ctx, "day", col, 14, {});
   }
+}
+
+function drawMenu() {
   if (shopOpen) {
     drawShop();
     return;

@@ -316,7 +316,7 @@ function rewardBossWin() {
     for (let i = 0; i < MEATBALL_COINS; i++) countRunCoin(boss);
   } else {
     gainLife(above);
-    addConfetti(cameraX, VIEW_WIDTH);
+    addConfetti(cameraX, screenWidth);
   }
 }
 

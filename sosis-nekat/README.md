@@ -67,6 +67,7 @@ Air tetap mematikan walaupun sedang besar atau kebal. Roti (termasuk yang dari k
 | `style.css` | Tampilan halaman |
 | `src/input.js` | Keyboard |
 | `src/touch.js` | Tombol ikon di layar: jeda, musik, efek suara, menu, dan tombol gerak untuk HP |
+| `src/fullscreen.js` | Tombol layar penuh, otomatis di HP |
 | `src/sounds.js` | Efek suara, dibuat dari kode (tanpa file audio) |
 | `src/music.js` | Musik latar: menu, tiap stage, Mode Nekat, menang, menang lawan bos, dan game over |
 | `src/sprites.js` | Gambar karakter, bos, dan barang (dilukis dengan kurva, tanpa file gambar) |

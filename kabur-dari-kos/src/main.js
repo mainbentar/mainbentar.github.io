@@ -15,6 +15,16 @@ let playing = false;
 let levelIndex = 0;
 let lastTime = 0;
 
+// Joystick di layar sentuh: diam redup di kiri bawah, menyala dan pindah ke jari waktu dipakai
+const touchMode = matchMedia('(pointer: coarse)').matches;
+
+function drawStick() {
+  $('stick').hidden = !touchMode || !playing;
+  $('stick').classList.toggle('aktif', stick !== null);
+  $('stick').style.cssText = stick ? `left: ${stick.startX}px; top: ${stick.startY}px` : '';
+  $('stick').firstChild.style.transform = stick ? `translate(${stick.x - stick.startX}px, ${stick.y - stick.startY}px)` : '';
+}
+
 // ---------- Simpanan: rekor dan pilihan suara ----------
 
 const SAVE_KEY = 'kabur-dari-kos';
@@ -39,8 +49,12 @@ function setMuted(value) {
 
 function readInput() {
   if (stick) {
-    const x = (stick.x - stick.startX) / STICK_SIZE, y = (stick.y - stick.startY) / STICK_SIZE;
-    return Math.hypot(x, y) < 0.25 ? [0, 0] : [x, y];
+    const x = stick.x - stick.startX, y = stick.y - stick.startY;
+    const size = Math.min(1, Math.hypot(x, y) / STICK_SIZE);
+    if (size < 0.25) return [0, 0];
+    // Dibulatkan ke 8 arah seperti keyboard, supaya jalan lurus dan gampang masuk pintu
+    const angle = Math.round(Math.atan2(y, x) / (Math.PI / 4)) * (Math.PI / 4);
+    return [Math.round(Math.cos(angle) * 100) / 100 * size, Math.round(Math.sin(angle) * 100) / 100 * size];
   }
   let x = 0, y = 0;
   for (const code of held) { x += KEYS[code][0]; y += KEYS[code][1]; }
@@ -77,7 +91,7 @@ function showMenu() {
   drawInfo();
   showSign('Kabur dari Kos',
     'Harga kos naik lagi, jadi malam ini kamu pindah diam-diam. Ambil semua barangmu, lalu lari ke gerbang sebelum ojeknya pergi.\n\n'
-    + 'Gerak pakai panah atau WASD. Di HP, geser jari di layar. Jangan kena cahaya senter. Lemari bisa buat sembunyi, asal tidak ada yang lihat kamu masuk.',
+    + `${touchMode ? 'Gerak pakai joystick di kiri bawah, atau geser jari di mana saja.' : 'Gerak pakai panah atau WASD.'} Jangan kena cahaya senter. Lemari bisa buat sembunyi, asal tidak ada yang lihat kamu masuk.`,
     LEVELS.map((item, i) => [item.name, () => play(i), saved.records[item.name] ? `Rekor ${secondsText(saved.records[item.name])}` : 'Belum ada rekor']));
 }
 
@@ -147,7 +161,14 @@ canvas.addEventListener('pointerdown', (e) => {
   stick = { id: e.pointerId, startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY };
 });
 canvas.addEventListener('pointermove', (e) => {
-  if (stick?.id === e.pointerId) { stick.x = e.clientX; stick.y = e.clientY; }
+  if (stick?.id !== e.pointerId) return;
+  stick.x = e.clientX;
+  stick.y = e.clientY;
+  // Jari lewat dari tepi: pangkalnya ikut, supaya balik arah langsung terasa
+  const x = stick.x - stick.startX, y = stick.y - stick.startY;
+  const extra = 1 - STICK_SIZE / Math.max(STICK_SIZE, Math.hypot(x, y));
+  stick.startX += x * extra;
+  stick.startY += y * extra;
 });
 for (const type of ['pointerup', 'pointercancel']) {
   canvas.addEventListener(type, (e) => { if (stick?.id === e.pointerId) stick = null; });
@@ -185,6 +206,7 @@ function frame(now) {
     drawInfo();
     if (result) showResult();
   }
+  drawStick();
   draw(now / 1000);
   requestAnimationFrame(frame);
 }

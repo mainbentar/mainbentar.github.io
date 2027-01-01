@@ -1,10 +1,9 @@
 'use strict';
 
-// Semua gambar. Ukuran dasar 800 x 520, dilukis dua kali lipat supaya tajam.
+// Semua gambar. Denahnya 800 x 520, dibesarkan sampai memenuhi jendela, sisanya halaman rumput.
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
-const SCALE = 2;
 const INK = '#14201f';
 
 // ---------- Alat gambar ----------
@@ -24,14 +23,32 @@ const poly = (...p) => (c) => { c.moveTo(p[0], p[1]); for (let i = 2; i < p.leng
 
 let room = null;
 let roomLevel = null;
+let view = { scale: 1, x: 0, y: 0 }; // letak denah di kanvas, dalam pixel kanvas
+
+function fitScreen() {
+  const ratio = Math.min(devicePixelRatio, 2);
+  const width = canvas.clientWidth * ratio, height = canvas.clientHeight * ratio;
+  const bar = document.querySelector('.info').offsetHeight * ratio;
+  const hidden = 26; // bagian dinding atas yang boleh ketutup baris info
+  const scale = Math.min(width / 800, (height - bar) / (520 - hidden));
+  const spare = height - bar - (520 - hidden) * scale;
+  view = { scale, x: (width - 800 * scale) / 2, y: bar - hidden * scale + spare / 2 };
+  canvas.width = width;
+  canvas.height = height;
+  roomLevel = null; // denahnya dilukis ulang
+}
+const useView = (c) => c.setTransform(view.scale, 0, 0, view.scale, view.x, view.y);
+window.addEventListener('resize', fitScreen);
+fitScreen();
 
 function paintRoom() {
   room = document.createElement('canvas');
   room.width = canvas.width;
   room.height = canvas.height;
   const c = room.getContext('2d');
-  c.scale(SCALE, SCALE);
+  useView(c);
   c.lineJoin = c.lineCap = 'round';
+  paintYard(c);
   grid.forEach((row, r) => row.forEach((ch, k) => { if (ch !== '#') paintFloor(c, k * TILE, r * TILE, (k + r) % 2); }));
   grid.forEach((row, r) => row.forEach((ch, k) => {
     const x = k * TILE, y = r * TILE;
@@ -41,6 +58,33 @@ function paintRoom() {
     else if (ch === 'T') paintPlant(c, x, y);
     else if (ch === 'L') paintLocker(c, x, y);
   }));
+}
+
+// Halaman di luar kos: rumput dan semak, acak tapi selalu sama.
+function paintYard(c) {
+  const left = -view.x / view.scale, top = -view.y / view.scale;
+  const right = left + room.width / view.scale, bottom = top + room.height / view.scale;
+  c.fillStyle = '#17392c';
+  c.fillRect(left, top, right - left, bottom - top);
+  for (let r = Math.floor(top / TILE); r * TILE < bottom; r++) {
+    for (let k = Math.floor(left / TILE); k * TILE < right; k++) {
+      if (k >= 0 && k < 20 && r >= 0 && r < 13) continue;
+      const random = (n) => Math.abs(Math.sin(k * 127.1 + r * 311.7 + n * 74.7) * 43758.5) % 1;
+      const x = k * TILE, y = r * TILE;
+      c.strokeStyle = '#25523d';
+      c.lineWidth = 2;
+      for (let i = 0; i < 3; i++) {
+        const gx = x + 4 + random(i) * 32, gy = y + 10 + random(i + 3) * 28;
+        c.beginPath();
+        c.moveTo(gx - 3, gy - 6); c.lineTo(gx, gy); c.lineTo(gx + 3, gy - 7);
+        c.stroke();
+      }
+      const next = k === -1 || k === 20 || r === -1 || r === 13;
+      if (next || random(7) > 0.3) continue;
+      for (const [dx, dy, size] of [[11, 24, 10], [29, 25, 9], [20, 16, 12]]) fill(c, '#2c6b47', oval(x + dx, y + dy, size), '#0f2a20', 2);
+      if (random(8) < 0.5) for (const [dx, dy] of [[14, 20], [25, 14], [28, 26]]) fill(c, '#ff8fb8', oval(x + dx, y + dy, 2.5), null);
+    }
+  }
 }
 
 // Tegel kunci: kelopak di tengah, seperempat lingkaran di tiap sudut.
@@ -289,7 +333,7 @@ function draw(time) {
   if (roomLevel !== level) { paintRoom(); roomLevel = level; }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.drawImage(room, 0, 0);
-  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  useView(ctx);
   ctx.lineJoin = ctx.lineCap = 'round';
   drawGate(time);
   guards.forEach(drawBeam);

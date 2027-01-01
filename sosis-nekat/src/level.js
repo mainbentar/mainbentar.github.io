@@ -149,7 +149,7 @@ function drawLevel(ctx) {
   const look = isNight() ? "night" : "day";
   // Cuma kolom yang kelihatan, lebih satu di tiap sisi untuk layar bergetar
   const firstCol = Math.max(0, Math.floor(cameraX / TILE) - 1);
-  const lastCol = firstCol + VIEW_WIDTH / TILE + 2;
+  const lastCol = firstCol + Math.ceil(screenWidth / TILE) + 2;
   // Di luar peta dianggap tanah, supaya ujungnya tidak dibulatkan
   const isOpen = (col, row) => level[row] !== undefined && level[row][col] !== undefined && level[row][col] !== "#";
   level.forEach((line, row) => {
@@ -160,4 +160,10 @@ function drawLevel(ctx) {
       });
     }
   });
+  // Ujung kanan peta itu dinding. Di layar lebar kelihatan, jadi digambar sebagai tebing.
+  for (let col = level[0].length; col <= lastCol; col++) {
+    for (let row = -Math.ceil(skyHeight / TILE); row < level.length; row++) {
+      drawGround(ctx, look, col, row, { left: isOpen(col - 1, Math.max(0, row)) });
+    }
+  }
 }

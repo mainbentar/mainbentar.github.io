@@ -191,7 +191,7 @@ function drawItems(ctx) {
   });
 
   // Cuma yang kelihatan, karena api paling berat digambar
-  fires.filter((fire) => fire.x > cameraX - 60 && fire.x < cameraX + VIEW_WIDTH + 40)
+  fires.filter((fire) => fire.x > cameraX - 60 && fire.x < cameraX + screenWidth + 40)
     .forEach((fire) => drawFire(ctx, fire.x + fire.w / 2, fire.y + fire.h));
 
   // Checkpoint: abu-abu, jadi hijau setelah disentuh

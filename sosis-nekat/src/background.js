@@ -4,8 +4,9 @@ const CLOUDS = [
   { x: 380, y: 115, scale: 3.4 },
   { x: 640, y: 40, scale: 6 },
   { x: 900, y: 135, scale: 3.8 },
+  { x: 1180, y: 65, scale: 4.6 },
 ];
-const CLOUD_LOOP = 1100;
+const CLOUD_LOOP = 1450; // lebih lebar dari layar paling lebar (480 x 2,6)
 const WATER_Y = 427; // sedikit di bawah rumput supaya jelas bukan pijakan
 const RIDGE_WIDTH = 1000; // setelah selebar ini bukitnya berulang
 const RIDGE_TOP = 200;
@@ -73,7 +74,7 @@ function drawGlow(ctx, x, y, radius, color) {
 
 function drawDaySky(ctx) {
   ctx.fillStyle = blend(ctx, 0, 0, 0, 400, "#4fb4ea", "#9bdcf3", "#fdf2d6");
-  ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+  ctx.fillRect(0, -skyHeight, screenWidth, VIEW_HEIGHT + skyHeight);
   drawGlow(ctx, 620, 105, 170, "255, 244, 190");
   oval(ctx, 620, 105, 30, 30, ballColor(ctx, 620, 105, 32, "#fffdf0", "#fff0a8", "#ffd65c"));
 }
@@ -82,12 +83,12 @@ function drawDaySky(ctx) {
 function drawNightSky(ctx) {
   const [top, bottom] = currentLook().sky ?? ["#10122e", "#4a3a7a"];
   ctx.fillStyle = blend(ctx, 0, 0, 0, VIEW_HEIGHT, top, bottom);
-  ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+  ctx.fillRect(0, -skyHeight, screenWidth, VIEW_HEIGHT + skyHeight);
 
   for (let i = 0; i < 70; i++) {
     ctx.globalAlpha = 0.55 + Math.sin(animationTime() * 2 + i * 1.7) * 0.4;
     const size = i % 7 === 0 ? 1.9 : 0.8 + (i % 3) * 0.3;
-    oval(ctx, (i * 197) % VIEW_WIDTH, (i * 83) % 290, size, size, "#fff");
+    oval(ctx, (i * 197) % screenWidth, (i * 83) % 290, size, size, "#fff");
   }
   ctx.globalAlpha = 1;
 
@@ -114,7 +115,7 @@ function drawBackground(ctx, camera) {
 
   RIDGES.forEach(({ speed }, index) => {
     const offset = (camera * speed) % RIDGE_WIDTH;
-    for (let x = -offset; x < VIEW_WIDTH; x += RIDGE_WIDTH) {
+    for (let x = -offset; x < screenWidth; x += RIDGE_WIDTH) {
       ctx.drawImage(ridgeImage(index, night), x, RIDGE_TOP, RIDGE_WIDTH, VIEW_HEIGHT - RIDGE_TOP);
     }
   });
@@ -124,7 +125,7 @@ function drawBackground(ctx, camera) {
 function drawWater(ctx, camera) {
   const bottomRow = level[level.length - 1];
   const firstCol = Math.floor(camera / TILE);
-  const lastCol = firstCol + VIEW_WIDTH / TILE;
+  const lastCol = firstCol + Math.ceil(screenWidth / TILE);
   for (let col = firstCol; col <= lastCol; col++) {
     if (bottomRow[col] !== ".") continue;
     let end = col;

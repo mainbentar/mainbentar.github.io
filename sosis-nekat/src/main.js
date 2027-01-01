@@ -1,9 +1,34 @@
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-const VIEW_WIDTH = 800; // ukuran dunia yang kelihatan. Kanvasnya lebih besar supaya gambarnya tajam.
+// Ukuran layar untuk aturan main: kamera, arena bos, dan menu. Selalu sama di semua perangkat supaya kesulitannya sama.
+const VIEW_WIDTH = 800;
 const VIEW_HEIGHT = 480;
-ctx.scale(canvas.width / VIEW_WIDTH, canvas.height / VIEW_HEIGHT);
-ctx.imageSmoothingQuality = "high";
+// Yang digambar mengikuti bentuk jendela: dunia di kanan kelihatan lebih banyak, atau langit di atas lebih tinggi
+let screenWidth = VIEW_WIDTH;
+let skyHeight = 0;
+
+function fitScreen() {
+  const shape = Math.max(1.25, Math.min(innerWidth / innerHeight, 2.6));
+  const width = Math.min(innerWidth, innerHeight * shape);
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${width / shape}px`;
+  screenWidth = Math.max(VIEW_WIDTH, VIEW_HEIGHT * shape);
+  skyHeight = screenWidth / shape - VIEW_HEIGHT;
+  canvas.width = Math.round(screenWidth * 2); // dua kali lipat supaya gambarnya tajam
+  canvas.height = Math.round((VIEW_HEIGHT + skyHeight) * 2);
+  ctx.setTransform(2, 0, 0, 2, 0, skyHeight * 2);
+  ctx.imageSmoothingQuality = "high";
+}
+window.addEventListener("resize", fitScreen);
+fitScreen();
+
+// Tulisan dan menu dirancang untuk lebar 800, jadi digeser ke tengah layar
+function drawCentered(paint) {
+  ctx.save();
+  ctx.translate((screenWidth - VIEW_WIDTH) / 2, 0);
+  paint();
+  ctx.restore();
+}
 
 const STEP = 1 / 60; // fisika jalan 60x per detik, tidak tergantung refresh rate monitor
 let lastTime = performance.now();
@@ -50,8 +75,8 @@ function goNext() {
 canvas.addEventListener("click", (event) => {
   if (screen === "menu") {
     const box = canvas.getBoundingClientRect();
-    const scale = VIEW_WIDTH / box.width;
-    tapMenu((event.clientX - box.left) * scale, (event.clientY - box.top) * scale);
+    const scale = screenWidth / box.width;
+    tapMenu((event.clientX - box.left) * scale - (screenWidth - VIEW_WIDTH) / 2, (event.clientY - box.top) * scale - skyHeight);
   } else if (paused) {
     paused = false;
   } else if (won || isGameOver()) {
@@ -108,11 +133,12 @@ function update(dt) {
   won = finish !== undefined && !bossAlive() && touchesPlayer(finish);
   if (won) {
     saveWin();
-    addConfetti(cameraX, VIEW_WIDTH);
+    addConfetti(cameraX, screenWidth);
   }
 }
 
 function drawHud() {
+  ctx.translate(0, -skyHeight);
   ctx.fillStyle = isNight() ? "#fff" : "#14161f";
   ctx.font = "bold 20px sans-serif";
   ctx.textAlign = "left";
@@ -121,8 +147,9 @@ function drawHud() {
   ctx.fillText(`x${lives}`, 142, 32);
   drawSprite(ctx, SPRITES.coin, { x: 192, y: 14, w: 20, h: 20 });
   ctx.fillText(stage === ENDLESS ? runCoins : `${collectedCount()}/${coins.length}`, 218, 32);
+  ctx.translate(0, skyHeight);
 
-  drawBossHealth(ctx);
+  drawCentered(() => drawBossHealth(ctx));
   if (stage === ENDLESS && !paused && !isGameOver()) drawHappening(ctx);
 
   const restartLabel = stage === ENDLESS ? "Mulai peta baru" : "Ulang stage ini";
@@ -150,14 +177,16 @@ function resultText() {
 
 function drawMessage(title, help) {
   ctx.fillStyle = "rgba(20, 22, 31, 0.75)";
-  ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
-  ctx.fillStyle = "#fff";
-  ctx.textAlign = "center";
-  ctx.font = "bold 48px sans-serif";
-  ctx.fillText(title, VIEW_WIDTH / 2, 210);
-  ctx.font = "20px sans-serif";
-  ctx.fillText(resultText(), VIEW_WIDTH / 2, 250);
-  drawHint(ctx, help, 295, "20px sans-serif", "#fff");
+  ctx.fillRect(0, -skyHeight, screenWidth, VIEW_HEIGHT + skyHeight);
+  drawCentered(() => {
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.font = "bold 48px sans-serif";
+    ctx.fillText(title, VIEW_WIDTH / 2, 210);
+    ctx.font = "20px sans-serif";
+    ctx.fillText(resultText(), VIEW_WIDTH / 2, 250);
+    drawHint(ctx, help, 295, "20px sans-serif", "#fff");
+  });
 }
 
 // Karakter di tengah layar, tapi kamera tidak keluar dari ujung level
@@ -170,7 +199,8 @@ function draw() {
   updateButtons();
   drawBackground(ctx, screen === "menu" ? 0 : cameraX);
   if (screen === "menu") {
-    drawMenu();
+    drawMenuGround();
+    drawCentered(drawMenu);
     return;
   }
   const shake = paused ? 0 : shakeTime * 30;
