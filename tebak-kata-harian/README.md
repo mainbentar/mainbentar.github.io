@@ -21,6 +21,12 @@ Ketik pakai keyboard fisik (huruf, Enter, Backspace) atau ketuk keyboard di laya
 
 Link "Semua game" membuka halaman depan berisi game lainnya (butuh internet).
 
+## Musik
+
+Lima lagu santai yang bergantian terus, dibuat langsung oleh browser. Tiap lagu diputar dua kali, lalu ganti. Tombol speaker di kanan atas mematikan dan menyalakan musik, pilihannya tersimpan di browser.
+
+Browser baru mengizinkan suara setelah halaman disentuh, jadi musiknya mulai saat pemain mengetik atau mengetuk pertama kali. Lagunya ada di `SONGS` di `src/music.js`.
+
 ## Bagikan hasil
 
 Setelah selesai, tombol "Salin hasil" menyalin ringkasan berisi tanda warna saja, tanpa huruf. Tinggal tempel di chat, jawabannya tidak bocor.
@@ -40,3 +46,4 @@ Link game ikut disalin. Kalau alamat online-nya pindah, ganti `GAME_URL` di `src
 - `icon.svg`: ikon tab browser
 - `src/words.js`: daftar kata
 - `src/game.js`: aturan, simpanan, dan kontrol
+- `src/music.js`: musik latar dan tombolnya

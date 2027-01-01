@@ -50,6 +50,11 @@ header { display: flex; align-items: center; gap: 0.9rem; }
 h1 { font-size: 1.35rem; line-height: 1.2; }
 header p { color: var(--abu); }
 
+#musik { flex: none; width: 2.75rem; height: 2.75rem; margin-left: auto; padding: 0; display: grid; place-items: center; border: 2px solid var(--merah); border-radius: 0.4rem; background: var(--merah); color: #fff; }
+#musik.mati { background: var(--kertas); color: var(--merah); }
+#musik svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#musik:not(.mati) .bisu, #musik.mati .nyala { display: none; }
+
 .mode { display: flex; gap: 1.25rem; border-bottom: 1px solid var(--garis); }
 .mode button { padding: 0.35rem 0; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--abu); }
 .mode button[aria-pressed="true"] { border-color: var(--merah); color: var(--tinta); font-weight: bold; }
@@ -142,6 +147,7 @@ header p { color: var(--abu); }
   .tanggal { font-size: 2.4rem; }
   h1 { font-size: 1.15rem; }
   header p { font-size: 0.9rem; line-height: 1.2; }
+  #musik { width: 2.4rem; height: 2.1rem; }
   .mode button, .mode a { padding: 0.15rem 0; }
   .petunjuk { gap: 0.25rem 0.7rem; font-size: 0.8rem; }
   .contoh { width: 1.3rem; height: 1.3rem; }
@@ -153,10 +159,11 @@ header p { color: var(--abu); }
 /* HP kecil posisi miring: judul dan tanggal sebaris */
 @media (orientation: landscape) and (max-height: 295px), (orientation: landscape) and (max-width: 660px) {
   header { gap: 0.5rem; }
-  header > div:last-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+  header > div:nth-child(2) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
   .tanggal { font-size: 1.6rem; }
   h1 { font-size: 1rem; }
   header p { font-size: 0.8rem; }
+  #musik { height: 1.7rem; }
   .mode { gap: 0.9rem; font-size: 0.9rem; white-space: nowrap; }
   .petunjuk { gap: 0.25rem 0.5rem; font-size: 0.75rem; }
   .petunjuk li { gap: 0.25rem; }
