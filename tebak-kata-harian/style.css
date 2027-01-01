@@ -123,6 +123,45 @@ header p { color: var(--abu); }
 .aksi button { padding: 0.7rem 1.2rem; border: 2px solid var(--merah); border-radius: 0.4rem; background: var(--kertas); color: var(--merah); font-weight: bold; }
 .aksi #main-lagi { background: var(--merah); color: #fff; }
 
+/* HP posisi miring: papan di kiri, sisanya di kanan */
+@media (orientation: landscape) and (max-height: 480px) {
+  :root {
+    --kotak: min(3.7rem, 7vw, calc((100dvh - 3.2rem) / 6));
+    --tuts: clamp(1.8rem, calc((100dvh - 12.6rem) / 3), 3.1rem);
+  }
+  body { min-height: 100dvh; padding: 0.4rem; }
+  .kalender {
+    width: min(100%, 46rem);
+    padding: 0.4rem 0.9rem 1rem;
+    border-top-width: 0.5rem;
+    grid-template: repeat(4, auto) 1fr / auto minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+  }
+  .papan { grid-area: 1 / 1 / -1 / 2; align-self: center; }
+  header, .mode, .petunjuk, .pesan, .keyboard, .hasil { grid-column: 2; }
+  .tanggal { font-size: 2.4rem; }
+  h1 { font-size: 1.15rem; }
+  header p { font-size: 0.9rem; line-height: 1.2; }
+  .mode button, .mode a { padding: 0.15rem 0; }
+  .petunjuk { gap: 0.25rem 0.7rem; font-size: 0.8rem; }
+  .contoh { width: 1.3rem; height: 1.3rem; }
+  .pesan { font-size: 1rem; }
+  .keyboard { align-self: end; }
+  .aksi button { padding: 0.45rem 1rem; }
+}
+
+/* HP kecil posisi miring: judul dan tanggal sebaris */
+@media (orientation: landscape) and (max-height: 295px), (orientation: landscape) and (max-width: 660px) {
+  header { gap: 0.5rem; }
+  header > div:last-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+  .tanggal { font-size: 1.6rem; }
+  h1 { font-size: 1rem; }
+  header p { font-size: 0.8rem; }
+  .mode { gap: 0.9rem; font-size: 0.9rem; white-space: nowrap; }
+  .petunjuk { gap: 0.25rem 0.5rem; font-size: 0.75rem; }
+  .petunjuk li { gap: 0.25rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .baru .kotak span { animation: none; }
 }

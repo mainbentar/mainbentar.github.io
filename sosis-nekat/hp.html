@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sosis Nekat</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <style>
+    /* Bingkai untuk HP: game selalu landscape. Kalau HP tegak, bingkainya yang diputar. */
+    html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #14161f; }
+    iframe { position: fixed; top: 0; left: 0; width: 100dvw; height: 100dvh; border: 0; }
+    @media (orientation: portrait) {
+      iframe { width: 100dvh; height: 100dvw; transform-origin: 0 0; transform: translateX(100dvw) rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <iframe src="index.html" title="Sosis Nekat"></iframe>
+  <script>
+    // Link "Semua game" harus keluar dari bingkai
+    const frame = document.querySelector('iframe');
+    frame.addEventListener('load', () => {
+      for (const link of frame.contentDocument.links) link.target = '_top';
+    });
+  </script>
+</body>
+</html>

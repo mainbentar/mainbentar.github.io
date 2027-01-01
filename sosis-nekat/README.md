@@ -17,7 +17,7 @@ Klik dua kali `index.html`.
 - Setelah menang: Enter untuk lanjut, R untuk ulang stage
 - Ke halaman depan semua game: tombol "Semua game" di menu (butuh internet)
 
-Di HP: pakai tombol di layar, paling enak posisi HP miring. Tombol Tembak muncul setelah dapat saus sambal. Stage dan layar menang tinggal diketuk (di komputer bisa diklik).
+Di HP: pakai tombol di layar. Tampilannya selalu landscape, jadi miringkan HP-nya. Tombol Tembak muncul setelah dapat saus sambal. Stage dan layar menang tinggal diketuk (di komputer bisa diklik).
 
 Pilih stage di layar judul. Stage berikutnya terbuka setelah yang sebelumnya tamat, dan progresnya tersimpan di browser.
 
@@ -63,6 +63,7 @@ Air tetap mematikan walaupun sedang besar atau kebal. Roti (termasuk yang dari k
 | File | Isi |
 |------|-----|
 | `index.html` | Halaman dan urutan script |
+| `hp.html` | Bingkai untuk HP, supaya game selalu landscape |
 | `style.css` | Tampilan halaman |
 | `src/input.js` | Keyboard |
 | `src/touch.js` | Tombol ikon di layar: jeda, musik, efek suara, menu, dan tombol gerak untuk HP |

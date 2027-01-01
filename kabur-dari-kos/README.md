@@ -9,7 +9,7 @@ Klik dua kali `index.html`, lalu pilih kos.
 Ambil semua barangmu, lalu lari ke gerbang sebelum ojeknya pergi. Gerbang baru terbuka kalau barangnya sudah lengkap.
 
 - Gerak: panah atau WASD
-- Di HP: geser jari di layar, paling enak posisi HP miring
+- Di HP: geser jari di layar. Tampilannya selalu landscape, jadi miringkan HP-nya
 - Ulang: R
 - Pilih kos lain: Esc
 - Suara nyala/mati: M, atau tombol pengeras suara di atas denah
@@ -30,6 +30,7 @@ Langkah penjaga terdengar makin keras waktu dia mendekat, jadi suara ikut memban
 ## Isi folder
 
 - `index.html`: halaman
+- `hp.html`: bingkai untuk HP, supaya game selalu landscape
 - `style.css`: tampilan
 - `icon.svg`: ikon tab browser
 - `src/levels.js`: denah, barang, dan rute patroli tiap kos

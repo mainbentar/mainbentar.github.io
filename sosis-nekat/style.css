@@ -6,9 +6,9 @@ body {
   background: #14161f;
 }
 
+/* Sebesar jendela browser, perbandingan 800:480 tetap */
 canvas {
-  width: 800px;
-  max-width: 100%;
+  width: min(100vw, 100dvh * 800 / 480);
   height: auto;
   background: #7ec8e3;
 }
@@ -104,10 +104,6 @@ button svg {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-}
-
-.touch canvas {
-  width: min(100vw, 100dvh * 800 / 480);
 }
 
 .touch #touch-controls:not([hidden]) {

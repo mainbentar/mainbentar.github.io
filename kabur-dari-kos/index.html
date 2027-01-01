@@ -6,6 +6,10 @@
   <title>Kabur dari Kos</title>
   <meta name="claude:search" content="Kabur dari Kos, game sembunyi-sembunyi 2D dilihat dari atas. Pemain pindah kos tengah malam: ambil semua barang, hindari cahaya senter penjaga kos, sembunyi di lemari, lalu lari ke gerbang sebelum waktu habis. Ada tiga denah. Pakai keyboard atau geser jari. Top-down stealth game in Indonesian.">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script>
+    // Di HP, buka lewat hp.html supaya selalu landscape
+    if (window === top && matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) <= 600) location.replace('hp.html');
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>

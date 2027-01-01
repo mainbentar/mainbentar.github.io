@@ -6,6 +6,10 @@
   <title>Sosis Nekat</title>
   <meta name="claude:search" content="Sosis Nekat, game platformer 2D di browser. Pemain mengendalikan sosis berikat kepala yang lari, lompat, injak musuh, dan ambil koin, hati, serta power up di banyak stage. Bisa dimainkan pakai keyboard atau tombol layar sentuh. Side-scrolling jump and run game, sausage hero.">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script>
+    // Di HP, buka lewat hp.html supaya selalu landscape
+    if (window === top && matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) <= 600) location.replace('hp.html');
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
