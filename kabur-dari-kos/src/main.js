@@ -13,7 +13,10 @@ const HURRY_TIME = 15; // sisa detik waktu mulai mepet
 const held = new Set();
 let stick = null; // { id, startX, startY, x, y }
 let playing = false;
-let levelIndex = 0;
+let levelIndex = 0; // di Mode Nekat cuma menentukan lagunya
+let night = 0; // malam ke berapa di Mode Nekat, 0 = kos biasa
+let lives = 0;
+let chased = false, usedCupboard = false; // untuk tantangan bonus
 let lastTime = 0;
 
 // Joystick di layar sentuh: diam redup di kiri bawah, menyala dan pindah ke jari waktu dipakai
@@ -29,7 +32,7 @@ function drawStick() {
 // ---------- Simpanan: rekor dan pilihan suara ----------
 
 const SAVE_KEY = 'kabur-dari-kos';
-let saved = { records: {}, muted: false };
+let saved = { records: {}, bestNights: 0, muted: false };
 try {
   saved = { ...saved, ...JSON.parse(localStorage.getItem(SAVE_KEY)) };
 } catch { /* penyimpanan diblokir browser: mulai dari kosong */ }
@@ -88,23 +91,89 @@ function showSign(title, text, buttons) {
 }
 
 function showMenu() {
-  loadLevel(0);
+  night = 0;
+  loadLevel(LEVELS[0]);
   drawInfo();
   showSign('Kabur dari Kos',
     'Harga kos naik lagi, jadi malam ini kamu pindah diam-diam. Ambil semua barangmu, lalu lari ke gerbang sebelum ojeknya pergi.\n\n'
     + `${touchMode ? 'Gerak pakai joystick di kiri bawah, atau geser jari di mana saja.' : 'Gerak pakai panah atau WASD.'} Jangan kena cahaya senter. Lemari bisa buat sembunyi, asal tidak ada yang lihat kamu masuk.`,
-    LEVELS.map((item, i) => [item.name, () => play(i), saved.records[item.name] ? `Rekor ${secondsText(saved.records[item.name])}` : 'Belum ada rekor']));
+    [...LEVELS.map((item, i) => [item.name, () => play(i), saved.records[item.name] ? `Rekor ${secondsText(saved.records[item.name])}` : 'Belum ada rekor']),
+      ['Mode Nekat', startNekat, saved.bestNights ? `Rekor ${saved.bestNights} kos` : 'Denah acak terus']]);
 }
 
 function play(index) {
-  unlockAudio();
+  night = 0;
   levelIndex = index;
-  loadLevel(index);
+  start(LEVELS[index]);
+}
+
+function start(next) {
+  unlockAudio();
+  loadLevel(next);
+  chased = usedCupboard = false;
   held.clear();
   stick = null;
   $('sign').hidden = true;
   document.activeElement.blur();
   playing = true;
+}
+
+// ---------- Mode Nekat ----------
+
+const BONUS_TEXT = {
+  'senyap': () => 'jangan sampai dikejar',
+  'tanpa lemari': () => 'jangan masuk lemari',
+  'cepat': (made) => `sisakan minimal ${made.spare} detik`,
+};
+const GOAL_TEXT = {
+  semua: (made) => `Ambil semua ${made.items.length} barang.`,
+  bebas: (made) => `Ambil ${made.need} dari ${made.items.length} barang, bebas yang mana.`,
+  urut: (made) => `Ambil berurutan: ${made.order.join(', ')}.`,
+};
+const hearts = () => '♥'.repeat(lives);
+
+const nightText = (made, number) => `Malam ${number}: ${made.name}\n${GOAL_TEXT[made.goal](made)}\n`
+  + `Penjaga ${made.guards.length} orang, waktu ${made.seconds} detik.`
+  + (made.bonus ? `\nBonus 1 nyawa: ${BONUS_TEXT[made.bonus](made)}.` : '');
+
+function playNight(made, number) {
+  night = number;
+  levelIndex = made.song;
+  start(made);
+}
+
+function startNekat() {
+  lives = START_LIVES;
+  const first = makeNight(1);
+  showSign('Mode Nekat', `Tiap malam kosnya beda dan makin susah. Nyawamu ${START_LIVES}.\n\n${nightText(first, 1)}`,
+    [['Mulai', () => playNight(first, 1)], ['Pilih kos', showMenu]]);
+}
+
+const bonusDone = () => ({ 'senyap': !chased, 'tanpa lemari': !usedCupboard, 'cepat': timeLeft >= level.spare })[level.bonus];
+
+function showNightResult() {
+  const menu = ['Pilih kos', showMenu];
+  if (result === 'menang') {
+    if (night > saved.bestNights) { saved.bestNights = night; save(); }
+    let bonus = '';
+    if (level.bonus) {
+      bonus = bonusDone() ? (lives < MAX_LIVES ? 'Bonus dapat, nyawa tambah 1! ' : 'Bonus dapat, tapi nyawamu sudah penuh. ') : 'Bonusnya belum dapat. ';
+      if (bonusDone()) lives = Math.min(MAX_LIVES, lives + 1);
+    }
+    const number = night + 1;
+    const next = makeNight(number, level.goal);
+    showSign(`Lolos dari ${level.name}!`, `${bonus}Nyawa ${hearts()}\n\n${nightText(next, number)}`, [['Lanjut', () => playNight(next, number)], menu]);
+    return;
+  }
+  lives--;
+  const title = result === 'ketahuan' ? `Ketahuan ${caughtBy.name}!` : 'Ojeknya keburu pergi';
+  if (lives) {
+    showSign(title, `Nyawa ${hearts()}\n\n${nightText(level, night)}`, [['Coba lagi', () => playNight(level, night)], menu]);
+    return;
+  }
+  const escaped = night - 1;
+  showSign(title, `Nyawamu habis. Kamu lolos dari ${escaped} kos.\n${escaped && escaped === saved.bestNights ? 'Itu rekor terbaikmu!' : `Rekormu ${saved.bestNights} kos.`}`,
+    [['Main lagi', startNekat], menu]);
 }
 
 // Simpan waktu kalau lebih cepat, lalu kembalikan kalimatnya.
@@ -119,6 +188,7 @@ function recordText() {
 
 function showResult() {
   playSound(result);
+  if (night) { showNightResult(); return; }
   const taken = countTaken();
   const retry = ['Coba lagi', () => play(levelIndex)];
   const menu = ['Pilih kos', showMenu];
@@ -128,7 +198,7 @@ function showResult() {
       `Semua barang kebawa dan ojeknya masih nunggu.\n${recordText()}`,
       next ? [[`Lanjut ke ${next.name}`, () => play(levelIndex + 1)], menu] : [menu, ['Main lagi', retry[1]]]);
   } else if (result === 'ketahuan') {
-    showSign(`Ketahuan ${GUARD_NAMES[caughtBy.look]}!`, `Barang yang sempat diambil: ${taken} dari ${items.length}.`, [retry, menu]);
+    showSign(`Ketahuan ${caughtBy.name}!`, `Barang yang sempat diambil: ${taken} dari ${items.length}.`, [retry, menu]);
   } else {
     showSign('Ojeknya keburu pergi', `Waktunya habis. Barang yang sempat diambil: ${taken} dari ${items.length}.`, [retry, menu]);
   }
@@ -137,8 +207,10 @@ function showResult() {
 function drawInfo() {
   const left = items.filter((item) => !item.taken).map((item) => item.name);
   const set = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
-  set('level-name', level.name);
-  set('todo', left.length ? `Cari: ${left.join(', ')}` : 'Lengkap! Lari ke gerbang.');
+  document.body.classList.toggle('nekat', night > 0);
+  set('level-name', night ? `Malam ${night} ${hearts()}` : level.name);
+  const todo = level.goal === 'bebas' ? `Ambil ${level.need - countTaken()} barang lagi, bebas yang mana` : `${level.order ? 'Urut' : 'Cari'}: ${left.join(', ')}`;
+  set('todo', allTaken() ? 'Lengkap! Lari ke gerbang.' : todo);
   set('time', `Ojek nunggu ${clockText(timeLeft)}`);
   $('time').className = timeLeft <= HURRY_TIME ? 'mepet' : '';
 }
@@ -152,7 +224,7 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'KeyM' && !e.repeat) setMuted(!muted);
   if (!playing) return;
   if (KEYS[e.code]) { held.add(e.code); e.preventDefault(); }
-  else if (e.code === 'KeyR' && !e.repeat) play(levelIndex);
+  else if (e.code === 'KeyR' && !e.repeat && !night) play(levelIndex);
   else if (e.code === 'Escape') showMenu();
 });
 document.addEventListener('keyup', (e) => held.delete(e.code));
@@ -184,7 +256,6 @@ $('mute').addEventListener('click', () => {
 
 // ---------- Putaran ----------
 
-const countTaken = () => items.filter((item) => item.taken).length;
 const countSteps = (who) => Math.floor(who.steps * 14 / Math.PI); // seirama dengan ayunan kaki di draw.js
 
 const inCupboard = () => tileAt(player.x, player.y) === 'L';
@@ -197,10 +268,12 @@ function updateWithSound(dt) {
   update(dt, ...readInput());
   if (countTaken() > taken) playSound(allTaken() ? 'complete' : 'pick');
   if (countSteps(player) > own.steps) playOwnStep();
+  usedCupboard ||= inCupboard();
   if (inCupboard() !== own.inCupboard) playCupboard(inCupboard());
   if (!result && timeLeft <= HURRY_TIME && Math.ceil(timeLeft) < own.second) playSound('detik');
   guards.forEach((guard, i) => {
     const chasing = guard.mode === 'chase';
+    chased ||= chasing;
     if (chasing && before[i].mode !== 'chase') playSound('alert');
     if (!chasing && guard.notice > 0 && !before[i].notice) playSound('curiga');
     if (countSteps(guard) > before[i].steps) playStep(Math.hypot(guard.x - player.x, guard.y - player.y), chasing);

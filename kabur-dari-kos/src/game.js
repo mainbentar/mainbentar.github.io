@@ -21,8 +21,8 @@ let level, grid, player, guards, items, timeLeft;
 let result = null; // null selama main, lalu 'menang' | 'ketahuan' | 'telat'
 let caughtBy = null;
 
-function loadLevel(index) {
-  level = LEVELS[index];
+function loadLevel(next) {
+  level = next;
   const points = {};
   items = [];
   grid = level.map.map((row, r) => [...row].map((ch, c) => {
@@ -33,11 +33,12 @@ function loadLevel(index) {
     else points[ch] = { c, r };
     return '.';
   }));
+  if (level.order) items.sort((a, b) => level.order.indexOf(a.name) - level.order.indexOf(b.name));
   guards = level.guards.map((g) => {
     const route = [...g.route].map((key) => points[key]);
     const from = route[g.start];
     return {
-      look: g.look, walk: g.walk, run: g.run, route,
+      look: g.look, name: g.name ?? GUARD_NAMES[g.look], walk: g.walk, run: g.run, route,
       next: g.start, x: (from.c + 0.5) * TILE, y: (from.r + 0.5) * TILE,
       angle: 0, mode: 'wait', timer: WAIT_TIME, notice: 0, path: [], goal: null, steps: 0,
     };
@@ -51,7 +52,10 @@ function loadLevel(index) {
 
 const tileAt = (x, y) => grid[Math.floor(y / TILE)]?.[Math.floor(x / TILE)] ?? '#';
 const tileOf = (who) => ({ c: Math.floor(who.x / TILE), r: Math.floor(who.y / TILE) });
-const allTaken = () => items.every((item) => item.taken);
+// Mode Nekat bisa minta sebagian saja (need) atau harus berurutan (order)
+const countTaken = () => items.filter((item) => item.taken).length;
+const allTaken = () => countTaken() >= (level.need ?? items.length);
+const canTake = (item) => !level.order || item === items.find((other) => !other.taken);
 
 function isBlocked(x, y) {
   for (const [dx, dy] of [[-BODY, -BODY], [BODY, -BODY], [-BODY, BODY], [BODY, BODY]]) {
@@ -212,7 +216,7 @@ function update(dt, dx, dy) {
   else if (!player.hidden) player.hidden = !guards.some(canSee);
 
   for (const item of items) {
-    if (!item.taken && Math.hypot(item.x - player.x, item.y - player.y) < PICK_DISTANCE) item.taken = true;
+    if (!item.taken && canTake(item) && Math.hypot(item.x - player.x, item.y - player.y) < PICK_DISTANCE) item.taken = true;
   }
   if (tileAt(player.x, player.y) === 'G') { result = 'menang'; return; }
 

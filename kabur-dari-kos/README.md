@@ -27,6 +27,16 @@ Ada tiga kos yang makin susah, dan semuanya bisa langsung dipilih. Waktu tercepa
 
 Langkah penjaga terdengar makin keras waktu dia mendekat, jadi suara ikut membantu. Musiknya mencekam dan beda di tiap kos, berubah jadi cepat waktu kamu dikejar, dan makin cepat di 15 detik terakhir.
 
+## Mode Nekat
+
+Kosnya tidak habis-habis. Denah, jenis tempat, barang, penjaga, rute patroli, target, dan waktunya dibuat acak tiap malam, makin lama makin susah. Skornya jumlah kos yang berhasil dilewati.
+
+- Nyawa 3. Gagal = nyawa berkurang dan denah yang sama diulang. Habis = mulai lagi dari malam pertama dengan denah baru.
+- Targetnya ganti-ganti: ambil semua barang, ambil sebagian saja, atau ambil berurutan (yang belum gilirannya kelihatan pudar).
+- Tiap malam ketiga ada tantangan berhadiah 1 nyawa (maksimal 5): jangan sampai dikejar, jangan masuk lemari, atau sisakan waktu.
+- Tiap denah dicoba dulu oleh pencari jalan. Yang dipakai cuma denah yang punya rute sampai gerbang tanpa kena senter sama sekali.
+- Tombol R tidak berlaku di sini.
+
 ## Isi folder
 
 - `index.html`: halaman
@@ -36,6 +46,7 @@ Langkah penjaga terdengar makin keras waktu dia mendekat, jadi suara ikut memban
 - `src/levels.js`: denah, barang, dan rute patroli tiap kos
 - `src/game.js`: aturan main
 - `src/draw.js`: gambar
+- `src/nekat.js`: Mode Nekat: pembuat denah acak dan pencari jalannya
 - `src/sounds.js`: efek suara
 - `src/music.js`: musik latar
 - `src/fullscreen.js`: tombol layar penuh, otomatis di HP

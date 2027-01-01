@@ -21,6 +21,8 @@ const poly = (...p) => (c) => { c.moveTo(p[0], p[1]); for (let i = 2; i < p.leng
 
 // ---------- Denah (dilukis sekali per level) ----------
 
+const COLORS = { floor: ['#1f4b4b', '#235252'], petal: ['#296060', '#2c6565'], wall: '#e6c98f', front: '#a9743f', base: '#7a4d28' };
+
 let room = null;
 let roomLevel = null;
 let view = { scale: 1, x: 0, y: 0 }; // letak denah di kanvas, dalam pixel kanvas
@@ -89,9 +91,10 @@ function paintYard(c) {
 
 // Tegel kunci: kelopak di tengah, seperempat lingkaran di tiap sudut.
 function paintFloor(c, x, y, odd) {
-  c.fillStyle = odd ? '#1f4b4b' : '#235252';
+  const { floor, petal } = level.colors ?? COLORS;
+  c.fillStyle = floor[odd ? 0 : 1];
   c.fillRect(x, y, TILE, TILE);
-  c.fillStyle = odd ? '#296060' : '#2c6565';
+  c.fillStyle = petal[odd ? 0 : 1];
   const m = TILE / 2;
   for (let i = 0; i < 4; i++) {
     c.save();
@@ -109,12 +112,13 @@ function paintFloor(c, x, y, odd) {
 }
 
 function paintWall(c, x, y, hasFront) {
-  c.fillStyle = '#e6c98f';
+  const { wall, front, base } = level.colors ?? COLORS;
+  c.fillStyle = wall;
   c.fillRect(x, y, TILE, TILE);
   if (!hasFront) return;
-  c.fillStyle = '#a9743f';
+  c.fillStyle = front;
   c.fillRect(x, y + TILE - 13, TILE, 13);
-  c.fillStyle = '#7a4d28';
+  c.fillStyle = base;
   c.fillRect(x, y + TILE - 4, TILE, 4);
   c.fillStyle = 'rgba(0, 0, 0, 0.28)';
   c.fillRect(x, y + TILE, TILE, 6);
@@ -201,6 +205,7 @@ const ITEM_ART = {
 
 function drawItem(item, time) {
   ctx.save();
+  if (!canTake(item)) ctx.globalAlpha = 0.4; // belum gilirannya
   ctx.translate(item.x, item.y + Math.sin(time * 3 + item.x) * 1.5);
   ctx.beginPath();
   ctx.arc(0, 0, 17, 0, Math.PI * 2);
